@@ -1,0 +1,2175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Labs — Experiment with AI</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%231a73e8'/><path d='M20 40 L30 22 L36 34 L44 24' stroke='white' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- ============ Top bar ============ -->
+  <header class="topbar">
+    <a class="brand" href="#/" aria-label="Labs home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="30" height="30">
+          <circle cx="32" cy="32" r="30" fill="url(#bg)"/>
+          <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#4285f4"/>
+              <stop offset="0.5" stop-color="#9b72cb"/>
+              <stop offset="1" stop-color="#d96570"/>
+            </linearGradient>
+          </defs>
+          <path d="M19 41 L29 21 L36 34 L45 25" stroke="white" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span class="brand-word">Labs</span>
+      <span class="brand-tag">beta</span>
+    </a>
+
+    <nav class="topnav" aria-label="Primary">
+      <a href="#/" data-nav="home" class="nav-link">Experiments</a>
+      <a href="#/saved" data-nav="saved" class="nav-link">Saved <span class="nav-count" id="savedCount">0</span></a>
+    </nav>
+
+    <div class="topbar-right">
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="ico-moon" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+        <svg class="ico-sun" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0-5v3m0 14v3M2 12h3m14 0h3M4.9 4.9l2.1 2.1m10 10 2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+      </button>
+      <button class="avatar" id="avatarBtn" aria-label="Account">A</button>
+    </div>
+  </header>
+
+  <!-- ============ Landing page ============ -->
+  <main id="view-home" class="view">
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <p class="hero-eyebrow">EXPERIMENTS</p>
+      <h1 class="hero-title">Welcome to <span class="grad-text">Labs</span></h1>
+      <p class="hero-sub">A playground for new ideas and early experiments. Try things before they ship — nothing here is final, everything here is fun.</p>
+
+      <div class="search-wrap">
+        <div class="search-box" role="search">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M15.5 14h-.8l-.3-.3a6.5 6.5 0 1 0-.7.7l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg>
+          <input id="searchInput" type="search" placeholder="Search experiments, e.g. “code”, “image”, “music”…" autocomplete="off" aria-label="Search experiments" />
+          <kbd class="kbd">/</kbd>
+        </div>
+        <div class="chips" id="chips" role="tablist" aria-label="Filter by category"></div>
+      </div>
+    </section>
+
+    <section class="section" id="featuredSection">
+      <div class="section-head">
+        <h2>Featured experiment</h2>
+        <span class="muted">Picked by the Labs team</span>
+      </div>
+      <div id="featuredCard"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2 id="gridTitle">Experiments</h2>
+        <span class="muted" id="resultCount"></span>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="emptyState" hidden>
+        <div class="empty-emoji">🔭</div>
+        <h3>No experiments match that search</h3>
+        <p class="muted">Try a different keyword or clear the filters.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ Saved page ============ -->
+  <main id="view-saved" class="view" hidden>
+    <section class="section page-section">
+      <div class="section-head">
+        <h2>Saved experiments</h2>
+        <span class="muted" id="savedSummary"></span>
+      </div>
+      <div class="grid" id="savedGrid"></div>
+      <div class="empty" id="savedEmpty">
+        <div class="empty-emoji">🔖</div>
+        <h3>Nothing saved yet</h3>
+        <p class="muted">Tap the bookmark on any experiment to keep it here.</p>
+        <a href="#/" class="btn btn-primary">Browse experiments</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ Experiment page ============ -->
+  <main id="view-detail" class="view" hidden>
+    <div class="detail-wrap">
+      <div class="detail-top">
+        <a href="#/" class="back-link">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M15.5 5.5 14 4l-8 8 8 8 1.5-1.5L9 12z"/></svg>
+          All experiments
+        </a>
+        <div class="detail-actions">
+          <button class="btn btn-ghost" id="detailSaveBtn"></button>
+          <button class="btn btn-primary" id="detailLaunchBtn">Launch experiment ↗</button>
+        </div>
+      </div>
+      <div class="detail-hero" id="detailHero"></div>
+      <div class="detail-body" id="detailBody"></div>
+    </div>
+  </main>
+
+  <!-- ============ Experiment iframe overlay ============ -->
+  <div class="experiment-overlay" id="experimentOverlay" hidden>
+    <div class="experiment-frame-wrap" role="dialog" aria-modal="true" aria-label="Experiment sandbox">
+      <div class="experiment-frame-bar">
+        <div class="frame-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="frame-title" id="frameTitle">Experiment</div>
+        <div class="frame-tools">
+          <button class="chip-btn" id="frameReload" title="Restart experiment">
+            <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M17.65 6.35A8 8 0 1 0 19.73 14h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+            Restart
+          </button>
+          <button class="chip-btn" id="frameClose" title="Close experiment (Esc)">
+            <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+            Close
+          </button>
+        </div>
+      </div>
+      <iframe id="experimentFrame" title="Experiment sandbox" allow="clipboard-read; clipboard-write"></iframe>
+    </div>
+  </div>
+
+  <!-- ============ Toast ============ -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ============ Footer ============ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <span><strong>Labs</strong> · a fan-made demo clone for learning purposes</span>
+      <span class="footer-links">
+        <a href="#/" data-footer-link="terms">Terms</a>
+        <a href="#/" data-footer-link="privacy">Privacy</a>
+        <a href="#/" data-footer-link="about">About</a>
+      </span>
+    </div>
+  </footer>
+
+  <!-- ============ Experiment templates (cloned into iframes) ============ -->
+  <template id="tpl-prompt-lab">
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Prompt Lab</title>
+      <style>
+        :root { color-scheme: light dark; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+        * { box-sizing: border-box; }
+        body { margin: 0; padding: 24px; background: #f8f9fa; color: #1f1f1f; min-height: 100vh; }
+        @media (prefers-color-scheme: dark) { body { background: #131314; color: #e3e3e3; } }
+        h1 { font-size: 22px; margin: 0 0 4px; }
+        p.sub { margin: 0 0 20px; opacity: .7; font-size: 14px; }
+        .layout { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        @media (max-width: 720px) { .layout { grid-template-columns: 1fr; } }
+        label { display: block; font-weight: 600; font-size: 13px; margin: 0 0 6px; text-transform: uppercase; letter-spacing: .04em; opacity: .75; }
+        textarea, select { width: 100%; border-radius: 12px; border: 1px solid rgba(128,128,128,.35); background: rgba(255,255,255,.7); color: inherit; padding: 12px; font: inherit; resize: vertical; }
+        @media (prefers-color-scheme: dark) { textarea, select { background: rgba(255,255,255,.06); } }
+        textarea { min-height: 120px; }
+        .row { display: flex; gap: 10px; margin-bottom: 12px; }
+        .row > div { flex: 1; }
+        button { font: inherit; border: none; border-radius: 999px; padding: 11px 20px; cursor: pointer; background: #1a73e8; color: #fff; font-weight: 600; }
+        button:hover { filter: brightness(1.08); }
+        .out { margin-top: 12px; background: rgba(255,255,255,.75); border: 1px solid rgba(128,128,128,.25); border-radius: 14px; padding: 16px; min-height: 220px; white-space: pre-wrap; line-height: 1.55; font-size: 15px; }
+        @media (prefers-color-scheme: dark) { .out { background: rgba(255,255,255,.05); } }
+        .out .label { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 3px 8px; border-radius: 6px; background: #e8f0fe; color: #1a73e8; margin-bottom: 10px; }
+        @media (prefers-color-scheme: dark) { .out .label { background: rgba(138,180,248,.15); color: #8ab4f8; } }
+        .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+        .preset { background: rgba(128,128,128,.15); color: inherit; font-weight: 500; padding: 7px 13px; font-size: 13px; }
+        .copy { background: rgba(128,128,128,.15); color: inherit; padding: 7px 13px; font-size: 13px; font-weight: 600; }
+        .meta { display: flex; gap: 12px; font-size: 12px; opacity: .65; margin-top: 10px; flex-wrap: wrap; }
+        .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #1f1f1f; color: #fff; padding: 9px 16px; border-radius: 999px; font-size: 13px; opacity: 0; pointer-events: none; transition: opacity .2s; }
+        .toast.show { opacity: 1; }
+      </style>
+    </head>
+    <body>
+      <h1>🧪 Prompt Lab</h1>
+      <p class="sub">Play with prompt structure and see how a live rule-based engine responds. Everything runs locally in this sandbox.</p>
+      <div class="layout">
+        <div>
+          <label for="prompt">Your prompt</label>
+          <textarea id="prompt" spellcheck="false"></textarea>
+          <div class="chips" style="margin-top:10px">
+            <button class="preset" data-p="Write a haiku about the ocean">🌊 Haiku</button>
+            <button class="preset" data-p="Explain how neural networks learn in simple terms">🧠 Explain</button>
+            <button class="preset" data-p="Write a friendly email rescheduling a meeting">✉️ Email</button>
+            <button class="preset" data-p="Tell me a fun fact about space">🪐 Fun fact</button>
+          </div>
+          <div class="row" style="margin-top:16px">
+            <div>
+              <label for="tone">Tone</label>
+              <select id="tone">
+                <option value="balanced">Balanced</option>
+                <option value="playful">Playful</option>
+                <option value="formal">Formal</option>
+                <option value="concise">Very concise</option>
+              </select>
+            </div>
+            <div>
+              <label for="format">Output format</label>
+              <select id="format">
+                <option value="auto">Auto-detect</option>
+                <option value="haiku">Haiku</option>
+                <option value="steps">Steps</option>
+                <option value="email">Email</option>
+                <option value="story">Story snippet</option>
+                <option value="fact">Fun fact</option>
+              </select>
+            </div>
+          </div>
+          <button id="run">Run prompt →</button>
+        </div>
+        <div>
+          <label>Response</label>
+          <div class="out" id="out"><span class="label">Waiting</span>
+Type a prompt and hit Run. Try the presets if you want ideas.</div>
+          <div class="meta" id="meta"></div>
+          <button class="copy" id="copy" style="margin-top:10px">Copy response</button>
+        </div>
+      </div>
+      <div class="toast" id="toast">Copied to clipboard</div>
+      <script>
+        (function () {
+          var promptEl = document.getElementById('prompt');
+          var toneEl = document.getElementById('tone');
+          var formatEl = document.getElementById('format');
+          var outEl = document.getElementById('out');
+          var metaEl = document.getElementById('meta');
+          var toastEl = document.getElementById('toast');
+
+          var HAIKUS = {
+            ocean: ['Silver waves arrive', 'carrying the moon\u2019s soft breath', 'home to every shore'],
+            space: ['Darkness hums with stars', 'a billion suns quietly', 'keeping their own time'],
+            code: ['Lines stack into light', 'a tiny world wakes up on', 'one more semicolon'],
+            morning: ['Gold spills through the blinds', 'the kettle sings its first song', 'the day starts gently'],
+            default: ['Small sparks of an idea', 'drift like fireflies at dusk', 'and suddenly, glow']
+          };
+          var FACTS = [
+            'Neutron stars can spin more than 600 times per second — a city-sized object doing a blender impression.',
+            'Octopuses have three hearts and blue blood, which is a lot of commitment for one animal.',
+            'There are more possible chess games than atoms in the observable universe.',
+            'Honey never spoils; archaeologists have found edible honey in 3,000-year-old Egyptian tombs.',
+            'A day on Venus is longer than its year — it orbits the Sun faster than it spins.',
+            'Your body contains about 37 trillion cells, and roughly half of them aren\u2019t even human.'
+          ];
+
+          function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+          function capitalize(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+          function detectFormat(p) {
+            var lower = p.toLowerCase();
+            if (/haiku|poem|poetry/.test(lower)) return 'haiku';
+            if (/email|letter|message/.test(lower)) return 'email';
+            if (/how |steps|guide|explain|teach/.test(lower)) return 'steps';
+            if (/fact|trivia|fun/.test(lower)) return 'fact';
+            if (/story|tale|once upon/.test(lower)) return 'story';
+            return 'story';
+          }
+
+          function haiku(p) {
+            var lower = p.toLowerCase();
+            var key = Object.keys(HAIKUS).find(function (k) { return k !== 'default' && lower.indexOf(k) !== -1; });
+            return HAIKUS[key || 'default'].join('\n');
+          }
+
+          function steps(p, tone) {
+            var topic = p.replace(/^(explain|how (do|does|to)|teach me about|tell me about)\s*/i, '').replace(/[?.!]+$/, '') || 'this idea';
+            var concise = tone === 'concise';
+            var lines = [
+              (concise ? '1.' : '1. Start simple.') + ' Break ' + topic + ' into one tiny idea you can picture clearly.',
+              (concise ? '2.' : '2. Spot the pattern.') + ' Find a familiar analogy and map it onto the new idea.',
+              (concise ? '3.' : '3. Practice out loud.') + ' Explain it in two sentences as if teaching a friend.',
+              (concise ? '4.' : '4. Stress-test it.') + ' Ask where the analogy breaks, and refine your mental model.'
+            ];
+            if (tone === 'playful') lines.push('5. Bonus round: teach it to a rubber duck. Ducks are honest critics.');
+            return lines.join('\n');
+          }
+
+          function email(p) {
+            var formal = tone === 'formal';
+            var subject = /meeting|reschedul/i.test(p) ? 'Quick note: rescheduling our meeting' : 'Quick note';
+            var greeting = formal ? 'Dear teammate,' : 'Hi there,';
+            var body = /meeting|reschedul/i.test(p)
+              ? 'Something came up on my side and I need to move our meeting' + (formal ? '. Could you share a couple of times that suit you later this week?' : ' — could you send a few times that work later this week?')
+              : 'Thanks for the note. Here\u2019s the short version: ' + (p.replace(/^(write|draft|compose)\s*(a|an)?\s*.*?(email|letter|message)( about| for| to)?\s*/i, '') || 'I\u2019m on it and will follow up shortly.') + '.';
+            var signoff = formal ? 'Best regards,\nAlex' : 'Cheers,\nAlex';
+            return 'Subject: ' + subject + '\n\n' + greeting + '\n\n' + body + '\n\n' + signoff;
+          }
+
+          function fact(p) {
+            return pick(FACTS) + (tone === 'playful' ? '\n\n🤯 Considerable nonsense multiplier: 100%.' : '');
+          }
+
+          function story(p, tone) {
+            var topic = p.replace(/^(write|tell me|create)\s*(a|an|me)?\s*(short\s*)?(story|tale|poem)?\s*(about|of|on)?\s*/i, '').trim() || 'a quiet invention';
+            var opener = tone === 'formal'
+              ? 'It began, as most useful discoveries do, with a simple question about ' + topic + '.'
+              : 'It started with ' + topic + ', which — as everyone knows — is the exact kind of thing that never stays boring for long.';
+            return opener + '\n\nBy morning, the idea had grown a little stubborn, then quite ambitious, and finally impossible to ignore. Nobody could say exactly when the ordinary became extraordinary; they only noticed that the room felt a little brighter afterward.\n\nAnd so it stayed — a small, glowing proof that curiosity is still the best first step.';
+          }
+
+          function render(text, label) {
+            outEl.innerHTML = '';
+            var tag = document.createElement('span');
+            tag.className = 'label';
+            tag.textContent = label;
+            var pre = document.createElement('div');
+            pre.textContent = text;
+            outEl.appendChild(tag);
+            outEl.appendChild(pre);
+          }
+
+          function run() {
+            var p = promptEl.value.trim();
+            if (!p) { promptEl.focus(); return; }
+            var tone = toneEl.value;
+            var fmt = formatEl.value === 'auto' ? detectFormat(p) : formatEl.value;
+            var start = performance.now();
+            var text;
+            if (fmt === 'haiku') text = haiku(p);
+            else if (fmt === 'steps') text = steps(p, tone);
+            else if (fmt === 'email') text = email(p);
+            else if (fmt === 'fact') text = fact(p);
+            else text = story(p, tone);
+
+            outEl.innerHTML = '<span class="label">' + fmt + '</span><span style="opacity:.4">…</span>';
+            setTimeout(function () {
+              render(text, 'live engine · ' + fmt);
+              var ms = Math.round(performance.now() - start);
+              var words = text.trim().split(/\s+/).length;
+              metaEl.textContent = words + ' words · ' + text.length + ' chars · simulated latency ' + ms + 'ms · 0 tokens burned';
+            }, 260);
+          }
+
+          promptEl.addEventListener('keydown', function (e) {
+            if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') run();
+          });
+          document.getElementById('run').addEventListener('click', run);
+          document.querySelectorAll('.preset').forEach(function (b) {
+            b.addEventListener('click', function () { promptEl.value = b.dataset.p; run(); });
+          });
+          document.getElementById('copy').addEventListener('click', function () {
+            var text = outEl.querySelector('div') ? outEl.querySelector('div').textContent : outEl.textContent;
+            if (navigator.clipboard) navigator.clipboard.writeText(text).catch(function () {});
+            toastEl.classList.add('show');
+            setTimeout(function () { toastEl.classList.remove('show'); }, 1400);
+          });
+
+          promptEl.value = 'Explain how neural networks learn in simple terms';
+          promptEl.focus();
+        })();
+      </script>
+    </body>
+    </html>
+  </template>
+
+  <template id="tpl-dream-draw">
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Dream Draw</title>
+      <style>
+        :root { color-scheme: light dark; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+        * { box-sizing: border-box; }
+        body { margin: 0; padding: 24px; background: #f8f9fa; color: #1f1f1f; min-height: 100vh; }
+        @media (prefers-color-scheme: dark) { body { background: #131314; color: #e3e3e3; } }
+        h1 { font-size: 22px; margin: 0 0 4px; }
+        p.sub { margin: 0 0 18px; opacity: .7; font-size: 14px; }
+        .searchrow { display: flex; gap: 10px; margin-bottom: 14px; }
+        input { flex: 1; border-radius: 999px; border: 1px solid rgba(128,128,128,.35); padding: 12px 18px; font: inherit; background: rgba(255,255,255,.75); color: inherit; }
+        @media (prefers-color-scheme: dark) { input { background: rgba(255,255,255,.06); } }
+        button { font: inherit; border: none; border-radius: 999px; padding: 12px 22px; cursor: pointer; background: #1a73e8; color: #fff; font-weight: 600; }
+        button:hover { filter: brightness(1.08); }
+        .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+        .chips button { background: rgba(128,128,128,.15); color: inherit; font-weight: 500; padding: 7px 13px; font-size: 13px; }
+        canvas { width: 100%; height: auto; border-radius: 18px; display: block; box-shadow: 0 8px 30px rgba(0,0,0,.12); }
+        .meta { font-size: 12px; opacity: .65; margin-top: 10px; }
+        .palette { display: flex; gap: 8px; margin-top: 12px; }
+        .swatch { width: 28px; height: 28px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; }
+        .swatch.active { border-color: currentColor; }
+      </style>
+    </head>
+    <body>
+      <h1>🎨 Dream Draw</h1>
+      <p class="sub">Describe a scene and watch a tiny generative art engine paint it in real time. (All canvas, zero network.)</p>
+      <div class="searchrow">
+        <input id="prompt" placeholder="e.g. sunset over a calm ocean" autocomplete="off" />
+        <button id="go">Paint ✨</button>
+      </div>
+      <div class="chips">
+        <button data-p="sunset over a calm ocean">🌅 Sunset ocean</button>
+        <button data-p="snowy mountain at night with aurora">🏔️ Aurora mountains</button>
+        <button data-p="cherry blossom garden in spring">🌸 Blossom garden</button>
+        <button data-p="neon cyberpunk city skyline">🌃 Neon city</button>
+        <button data-p="desert dunes at golden hour">🏜️ Desert dunes</button>
+      </div>
+      <canvas id="c" width="960" height="540"></canvas>
+      <div class="meta" id="meta"></div>
+      <div class="palette" id="palette"></div>
+
+      <script>
+        (function () {
+          var c = document.getElementById('c');
+          var ctx = c.getContext('2d');
+          var promptEl = document.getElementById('prompt');
+          var metaEl = document.getElementById('meta');
+          var W = c.width, H = c.height;
+
+          function hash(str) {
+            var h = 2166136261;
+            for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+            return h >>> 0;
+          }
+          function mulberry32(a) {
+            return function () {
+              a |= 0; a = a + 0x6D2B79F5 | 0;
+              var t = Math.imul(a ^ a >>> 15, 1 | a);
+              t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+              return ((t ^ t >>> 14) >>> 0) / 4294967296;
+            };
+          }
+
+          var PALETTES = {
+            sunset:  { sky: ['#1b1b4b', '#7b2ff7', '#ff6b6b', '#ffb86b'], ground: ['#2a1a4a', '#ff8e53'], accent: '#ffe29a' },
+            night:   { sky: ['#050816', '#0b1d3a', '#123b6d', '#1f6f8b'], ground: ['#0a1630', '#1c3f5c'], accent: '#7df9ff' },
+            blossom: { sky: ['#ffe6f2', '#ffc2dd', '#ff9ec2', '#ffd9ec'], ground: ['#ffb7d5', '#8fd694'], accent: '#ffffff' },
+            neon:    { sky: ['#0a0014', '#1a0533', '#3d0f6b', '#0f2f5c'], ground: ['#12002b', '#ff2fd0'], accent: '#00f0ff' },
+            desert:  { sky: ['#2b1d6b', '#c94b6e', '#ff9e5e', '#ffd98a'], ground: ['#b86b3d', '#7a4426'], accent: '#fff3c4' },
+            forest:  { sky: ['#dff5e1', '#8fd6a0', '#3f9c6a', '#1f6b4a'], ground: ['#1f5c3f', '#0d3b2a'], accent: '#f5ffd9' },
+            default: { sky: ['#1a1a3e', '#4747a1', '#b04dc9', '#ff9a8b'], ground: ['#2a1f5c', '#5b3a9e'], accent: '#ffe29a' }
+          };
+
+          function choosePalette(p) {
+            var l = p.toLowerCase();
+            if (/sunset|dusk|ocean|beach|sea/.test(l)) return 'sunset';
+            if (/night|aurora|star|moon|mountain|space/.test(l)) return 'night';
+            if (/blossom|cherry|spring|flower|garden|sakura/.test(l)) return 'blossom';
+            if (/neon|cyber|city|futur|tokyo/.test(l)) return 'neon';
+            if (/desert|dune|sahara|golden/.test(l)) return 'desert';
+            if (/forest|jungle|tree|leaf|green/.test(l)) return 'forest';
+            return 'default';
+          }
+
+          var currentSeed = 1;
+          var currentPalette = 'default';
+          var currentScene = '';
+
+          function draw(p) {
+            var seed = hash(p || 'dream');
+            var palName = choosePalette(p);
+            var pal = PALETTES[palName];
+            var rand = mulberry32(seed);
+            var horizon = H * (0.52 + rand() * 0.12);
+
+            // sky gradient
+            var sky = ctx.createLinearGradient(0, 0, 0, horizon + 60);
+            pal.sky.forEach(function (col, i) { sky.addColorStop(i / (pal.sky.length - 1), col); });
+            ctx.fillStyle = sky;
+            ctx.fillRect(0, 0, W, horizon + 80);
+
+            // stars for dark palettes
+            if (palName === 'night' || palName === 'neon' || palName === 'sunset') {
+              for (var s = 0; s < 90; s++) {
+                var sx = rand() * W, sy = rand() * horizon * 0.8, sr = rand() * 1.6 + 0.3;
+                ctx.globalAlpha = 0.4 + rand() * 0.6;
+                ctx.fillStyle = pal.accent;
+                ctx.beginPath(); ctx.arc(sx, sy, sr, 0, Math.PI * 2); ctx.fill();
+              }
+              ctx.globalAlpha = 1;
+            }
+
+            // sun / moon
+            var sunX = W * (0.2 + rand() * 0.6);
+            var sunY = horizon * (0.35 + rand() * 0.35);
+            var sunR = 40 + rand() * 45;
+            var glow = ctx.createRadialGradient(sunX, sunY, sunR * 0.2, sunX, sunY, sunR * 4.5);
+            glow.addColorStop(0, pal.accent);
+            glow.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.globalAlpha = 0.85;
+            ctx.fillStyle = glow;
+            ctx.fillRect(sunX - sunR * 5, sunY - sunR * 5, sunR * 10, sunR * 10);
+            ctx.globalAlpha = 1;
+            ctx.fillStyle = pal.accent;
+            ctx.beginPath(); ctx.arc(sunX, sunY, sunR, 0, Math.PI * 2); ctx.fill();
+
+            // aurora ribbons
+            if (palName === 'night') {
+              for (var a = 0; a < 3; a++) {
+                ctx.beginPath();
+                var baseY = horizon * (0.25 + a * 0.16);
+                ctx.moveTo(0, baseY);
+                for (var x = 0; x <= W; x += 24) {
+                  var y = baseY + Math.sin(x * 0.008 + a * 2 + seed) * 28 + Math.sin(x * 0.021 + a) * 12;
+                  ctx.lineTo(x, y);
+                }
+                ctx.lineTo(W, baseY - 90); ctx.lineTo(0, baseY - 90); ctx.closePath();
+                var aur = ctx.createLinearGradient(0, baseY - 90, 0, baseY + 30);
+                aur.addColorStop(0, 'rgba(125,249,255,0)');
+                aur.addColorStop(0.6, 'rgba(125,249,255,.28)');
+                aur.addColorStop(1, 'rgba(180,120,255,.05)');
+                ctx.fillStyle = aur;
+                ctx.fill();
+              }
+            }
+
+            // mountains / skyline
+            if (palName === 'night' || palName === 'neon' || palName === 'default') {
+              var layers = 2 + Math.floor(rand() * 2);
+              for (var m = 0; m < layers; m++) {
+                var base = horizon + m * 26;
+                ctx.beginPath();
+                ctx.moveTo(0, base);
+                var step = 60 + m * 30;
+                for (var mx = 0; mx <= W + step; mx += step) {
+                  var peak = base - (80 + rand() * 150) * (1 - m * 0.25);
+                  ctx.lineTo(mx - step / 2, peak);
+                  ctx.lineTo(mx, base);
+                }
+                ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath();
+                ctx.fillStyle = m === 0 ? 'rgba(10,20,40,.75)' : 'rgba(5,10,25,.9)';
+                ctx.fill();
+              }
+              if (palName === 'neon') {
+                // city buildings
+                var bx = 0;
+                while (bx < W) {
+                  var bw = 26 + rand() * 44;
+                  var bh = 50 + rand() * 190;
+                  ctx.fillStyle = 'rgba(8,4,24,.95)';
+                  ctx.fillRect(bx, horizon + 60 - bh, bw, bh + 40);
+                  for (var wy = horizon + 70 - bh; wy < horizon + 70; wy += 16) {
+                    for (var wx = bx + 6; wx < bx + bw - 6; wx += 12) {
+                      if (rand() > 0.55) {
+                        ctx.fillStyle = rand() > 0.5 ? '#00f0ff' : '#ff2fd0';
+                        ctx.globalAlpha = 0.75;
+                        ctx.fillRect(wx, wy, 5, 7);
+                      }
+                    }
+                  }
+                  ctx.globalAlpha = 1;
+                  bx += bw + 4;
+                }
+              }
+            }
+
+            // ground
+            var ground = ctx.createLinearGradient(0, horizon, 0, H);
+            ground.addColorStop(0, pal.ground[0]);
+            ground.addColorStop(1, pal.ground[1]);
+            ctx.fillStyle = ground;
+            ctx.beginPath();
+            ctx.moveTo(0, horizon + 40);
+            ctx.bezierCurveTo(W * 0.3, horizon - 20 + rand() * 40, W * 0.7, horizon + 60 + rand() * 30, W, horizon + 20);
+            ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath();
+            ctx.fill();
+
+            // water shimmer for ocean/sea
+            if (/ocean|sea|beach|water|lake/.test((p || '').toLowerCase())) {
+              ctx.globalAlpha = 0.35;
+              for (var w = 0; w < 40; w++) {
+                var wy2 = horizon + 50 + rand() * (H - horizon - 60);
+                var wl = 20 + rand() * 70;
+                ctx.fillStyle = pal.accent;
+                ctx.fillRect(rand() * W, wy2, wl, 2);
+              }
+              ctx.globalAlpha = 1;
+            }
+
+            // blossom/flower speckles
+            if (palName === 'blossom' || palName === 'forest') {
+              for (var f = 0; f < 70; f++) {
+                ctx.globalAlpha = 0.5 + rand() * 0.5;
+                ctx.fillStyle = palName === 'blossom' ? (rand() > 0.5 ? '#ffffff' : '#ff8fbd') : '#f5ffd9';
+                var fx = rand() * W, fy = horizon + 30 + rand() * (H - horizon - 40);
+                ctx.beginPath(); ctx.arc(fx, fy, 1.5 + rand() * 3, 0, Math.PI * 2); ctx.fill();
+              }
+              ctx.globalAlpha = 1;
+            }
+
+            // foreground silhouette trees for garden / forest
+            if (palName === 'blossom' || palName === 'forest' || palName === 'default') {
+              var trees = 2 + Math.floor(rand() * 4);
+              for (var t = 0; t < trees; t++) {
+                var tx = rand() * W;
+                var th = 110 + rand() * 130;
+                ctx.fillStyle = palName === 'blossom' ? '#8a3b5c' : 'rgba(5,15,10,.85)';
+                ctx.fillRect(tx - 5, H - th, 10, th);
+                ctx.beginPath();
+                ctx.arc(tx, H - th - 10, 46 + rand() * 24, 0, Math.PI * 2);
+                ctx.fillStyle = palName === 'blossom' ? '#ffa8c8' : 'rgba(20,60,40,.9)';
+                ctx.fill();
+              }
+            }
+
+            // vignette
+            var vig = ctx.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, H * 0.95);
+            vig.addColorStop(0, 'rgba(0,0,0,0)');
+            vig.addColorStop(1, 'rgba(0,0,0,.35)');
+            ctx.fillStyle = vig;
+            ctx.fillRect(0, 0, W, H);
+
+            currentSeed = seed; currentPalette = palName; currentScene = p;
+            metaEl.textContent = 'seed ' + seed + ' · palette "' + palName + '" · 960×540 · rendered locally in <16ms';
+            c.dataset.scene = p;
+            c.dataset.palette = palName;
+            c.dataset.seed = seed;
+          }
+
+          function buildPalette() {
+            var wrap = document.getElementById('palette');
+            wrap.innerHTML = '';
+            Object.keys(PALETTES).forEach(function (key) {
+              if (key === 'default') return;
+              var sw = document.createElement('div');
+              sw.className = 'swatch' + (key === currentPalette ? ' active' : '');
+              sw.title = key;
+              sw.style.background = 'linear-gradient(135deg,' + PALETTES[key].sky[1] + ',' + PALETTES[key].sky[2] + ')';
+              sw.dataset.key = key;
+              sw.addEventListener('click', function () {
+                currentPalette = key;
+                drawWithPalette(promptEl.value, key);
+                document.querySelectorAll('.swatch').forEach(function (s) { s.classList.toggle('active', s === sw); });
+              });
+              wrap.appendChild(sw);
+            });
+          }
+
+          function drawWithPalette(p, palName) {
+            // temporarily override palette selection by drawing with custom palette
+            var seed = hash(p || 'dream');
+            var old = choosePalette;
+            choosePalette = function () { return palName; };
+            draw(p);
+            choosePalette = old;
+            metaEl.textContent = 'seed ' + seed + ' · palette "' + palName + '" · 960×540 · rendered locally in <16ms';
+            c.dataset.palette = palName;
+            c.dataset.seed = seed;
+            currentPalette = palName;
+          }
+
+          document.getElementById('go').addEventListener('click', function () {
+            draw(promptEl.value.trim() || 'a dream');
+            buildPalette();
+          });
+          promptEl.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') { draw(promptEl.value.trim() || 'a dream'); buildPalette(); }
+          });
+          document.querySelectorAll('.chips button').forEach(function (b) {
+            b.addEventListener('click', function () { promptEl.value = b.dataset.p; draw(b.dataset.p); buildPalette(); });
+          });
+
+          promptEl.value = 'sunset over a calm ocean';
+          draw(promptEl.value);
+          buildPalette();
+        })();
+      </script>
+    </body>
+    </html>
+  </template>
+
+  <template id="tpl-soundscape">
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Soundscape</title>
+      <style>
+        :root { color-scheme: light dark; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+        * { box-sizing: border-box; }
+        body { margin: 0; padding: 24px; background: #0e0f1a; color: #e8e9f5; min-height: 100vh; }
+        h1 { font-size: 22px; margin: 0 0 4px; }
+        p.sub { margin: 0 0 20px; opacity: .65; font-size: 14px; }
+        .pad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 18px 0; }
+        @media (max-width: 640px) { .pad { grid-template-columns: repeat(2, 1fr); } }
+        .key { border-radius: 18px; padding: 22px 8px; text-align: center; cursor: pointer; user-select: none; font-weight: 700; font-size: 17px; background: linear-gradient(145deg, #2b2e55, #1b1d3a); border: 1px solid rgba(255,255,255,.08); transition: transform .08s, box-shadow .2s; }
+        .key:hover { transform: translateY(-2px); }
+        .key.active { box-shadow: 0 0 0 2px #8ab4f8, 0 8px 24px rgba(138,180,248,.35); transform: translateY(-2px) scale(1.02); }
+        .key small { display: block; font-weight: 500; opacity: .55; font-size: 11px; margin-top: 4px; }
+        .controls { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 18px; }
+        .controls label { font-size: 12px; opacity: .7; display: flex; flex-direction: column; gap: 4px; }
+        .controls input[type=range] { width: 160px; accent-color: #8ab4f8; }
+        .play { border: none; border-radius: 999px; padding: 13px 26px; font: inherit; font-weight: 700; cursor: pointer; background: #8ab4f8; color: #0b1020; }
+        .play:hover { filter: brightness(1.08); }
+        .hint { margin-top: 16px; font-size: 12px; opacity: .55; }
+        canvas { width: 100%; height: 120px; border-radius: 14px; background: rgba(255,255,255,.04); margin-top: 16px; display: block; }
+      </style>
+    </head>
+    <body>
+      <h1>🎹 Soundscape</h1>
+      <p class="sub">A tiny synthesizer that runs entirely in your browser. Tap notes or press keys A–K on your keyboard.</p>
+      <div class="pad" id="pad"></div>
+      <div class="controls">
+        <button class="play" id="toggleAuto">▶ Start ambient loop</button>
+        <label>Wave
+          <select id="wave">
+            <option value="sine">Sine</option>
+            <option value="triangle">Triangle</option>
+            <option value="sawtooth">Sawtooth</option>
+            <option value="square">Square</option>
+          </select>
+        </label>
+        <label>Volume <input type="range" id="vol" min="0" max="100" value="35" /></label>
+      </div>
+      <canvas id="viz" width="900" height="120"></canvas>
+      <div class="hint">Keyboard: A S D F G H J K · Every sound is generated with the Web Audio API locally.</div>
+      <script>
+        (function () {
+          var AudioCtx = window.AudioContext || window.webkitAudioContext;
+          var ctx = null;
+          var master = null;
+          var analyser = null;
+          var notes = [
+            { name: 'C4', freq: 261.63, key: 'A' },
+            { name: 'D4', freq: 293.66, key: 'S' },
+            { name: 'E4', freq: 329.63, key: 'D' },
+            { name: 'F4', freq: 349.23, key: 'F' },
+            { name: 'G4', freq: 392.0, key: 'G' },
+            { name: 'A4', freq: 440.0, key: 'H' },
+            { name: 'B4', freq: 493.88, key: 'J' },
+            { name: 'C5', freq: 523.25, key: 'K' }
+          ];
+          var pad = document.getElementById('pad');
+          var waveEl = document.getElementById('wave');
+          var volEl = document.getElementById('vol');
+          var viz = document.getElementById('viz');
+          var vctx = viz.getContext('2d');
+          var autoTimer = null;
+          var autoIdx = 0;
+
+          function ensure() {
+            if (!ctx) {
+              ctx = new AudioCtx();
+              master = ctx.createGain();
+              master.gain.value = volEl.value / 100;
+              analyser = ctx.createAnalyser();
+              analyser.fftSize = 128;
+              master.connect(analyser);
+              analyser.connect(ctx.destination);
+            }
+            if (ctx.state === 'suspended') ctx.resume();
+          }
+
+          function playNote(freq, el) {
+            ensure();
+            var t = ctx.currentTime;
+            var osc = ctx.createOscillator();
+            var g = ctx.createGain();
+            osc.type = waveEl.value;
+            osc.frequency.value = freq;
+            g.gain.setValueAtTime(0.0001, t);
+            g.gain.exponentialRampToValueAtTime(0.6, t + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + 1.4);
+            osc.connect(g); g.connect(master);
+            osc.start(t); osc.stop(t + 1.5);
+            if (el) { el.classList.add('active'); setTimeout(function () { el.classList.remove('active'); }, 220); }
+          }
+
+          notes.forEach(function (n) {
+            var d = document.createElement('div');
+            d.className = 'key';
+            d.innerHTML = n.name + '<small>key ' + n.key + '</small>';
+            d.addEventListener('pointerdown', function () { playNote(n.freq, d); });
+            pad.appendChild(d);
+            n.el = d;
+          });
+
+          var keyMap = {};
+          notes.forEach(function (n) { keyMap[n.key.toLowerCase()] = n; });
+          window.addEventListener('keydown', function (e) {
+            if (e.repeat) return;
+            var n = keyMap[e.key.toLowerCase()];
+            if (n) playNote(n.freq, n.el);
+          });
+          window.addEventListener('pointerdown', ensure, { once: true });
+          volEl.addEventListener('input', function () { if (master) master.gain.value = volEl.value / 100; });
+
+          document.getElementById('toggleAuto').addEventListener('click', function () {
+            var btn = this;
+            if (autoTimer) {
+              clearInterval(autoTimer); autoTimer = null;
+              btn.textContent = '▶ Start ambient loop';
+              return;
+            }
+            ensure();
+            btn.textContent = '⏸ Stop ambient loop';
+            var pattern = [0, 2, 4, 2, 5, 4, 2, 0, 3, 5, 7, 4];
+            autoTimer = setInterval(function () {
+              var idx = pattern[autoIdx % pattern.length];
+              playNote(notes[idx].freq, notes[idx].el);
+              autoIdx++;
+            }, 420);
+          });
+
+          // visualizer
+          var bins = new Uint8Array(64);
+          function loop() {
+            requestAnimationFrame(loop);
+            vctx.clearRect(0, 0, viz.width, viz.height);
+            if (analyser) analyser.getByteFrequencyData(bins);
+            var bw = viz.width / bins.length;
+            for (var i = 0; i < bins.length; i++) {
+              var h = (bins[i] / 255) * viz.height;
+              var grad = vctx.createLinearGradient(0, viz.height, 0, viz.height - h);
+              grad.addColorStop(0, '#8ab4f8');
+              grad.addColorStop(1, '#d96570');
+              vctx.fillStyle = grad;
+              vctx.fillRect(i * bw + 1, viz.height - h, bw - 2, h);
+            }
+          }
+          loop();
+        })();
+      </script>
+    </body>
+    </html>
+  </template>
+
+  <template id="tpl-memory-match">
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Memory Match</title>
+      <style>
+        :root { color-scheme: light dark; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+        * { box-sizing: border-box; }
+        body { margin: 0; padding: 24px; background: #f8f9fa; color: #1f1f1f; min-height: 100vh; display: flex; flex-direction: column; align-items: center; }
+        @media (prefers-color-scheme: dark) { body { background: #131314; color: #e3e3e3; } }
+        h1 { font-size: 22px; margin: 0 0 4px; }
+        p.sub { margin: 0 0 18px; opacity: .7; font-size: 14px; text-align: center; }
+        .stats { display: flex; gap: 22px; margin-bottom: 16px; font-weight: 600; font-size: 14px; }
+        .board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; width: min(440px, 92vw); }
+        .card { aspect-ratio: 1; border-radius: 14px; cursor: pointer; position: relative; transform-style: preserve-3d; transition: transform .35s; }
+        .card.flipped, .card.matched { transform: rotateY(180deg); }
+        .face { position: absolute; inset: 0; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 34px; backface-visibility: hidden; }
+        .front { background: linear-gradient(145deg, #4285f4, #9b72cb); color: #fff; font-size: 22px; }
+        .back { background: rgba(255,255,255,.85); transform: rotateY(180deg); border: 1px solid rgba(128,128,128,.25); }
+        @media (prefers-color-scheme: dark) { .back { background: rgba(255,255,255,.08); } }
+        .card.matched .back { background: #d9f7e2; border-color: #34a853; }
+        @media (prefers-color-scheme: dark) { .card.matched .back { background: rgba(52,168,83,.25); } }
+        button { font: inherit; border: none; border-radius: 999px; padding: 11px 22px; cursor: pointer; background: #1a73e8; color: #fff; font-weight: 600; margin-top: 18px; }
+        .win { margin-top: 14px; font-weight: 700; color: #34a853; min-height: 22px; }
+      </style>
+    </head>
+    <body>
+      <h1>🧠 Memory Match</h1>
+      <p class="sub">Flip two cards at a time and find every pair. How few moves can you do it in?</p>
+      <div class="stats"><span>Moves: <span id="moves">0</span></span><span>Pairs: <span id="pairs">0</span>/8</span><span>Time: <span id="time">0s</span></span></div>
+      <div class="board" id="board"></div>
+      <div class="win" id="win"></div>
+      <button id="restart">New game</button>
+      <script>
+        (function () {
+          var ICONS = ['🚀', '🌙', '🔥', '🍀', '🎧', '🐙', '⚡', '🍩'];
+          var board = document.getElementById('board');
+          var movesEl = document.getElementById('moves');
+          var pairsEl = document.getElementById('pairs');
+          var timeEl = document.getElementById('time');
+          var winEl = document.getElementById('win');
+          var first = null, lock = false, moves = 0, pairs = 0, timer = null, seconds = 0;
+
+          function shuffle(a) {
+            for (var i = a.length - 1; i > 0; i--) {
+              var j = Math.floor(Math.random() * (i + 1));
+              var t = a[i]; a[i] = a[j]; a[j] = t;
+            }
+            return a;
+          }
+
+          function startTimer() {
+            if (timer) return;
+            timer = setInterval(function () { seconds++; timeEl.textContent = seconds + 's'; }, 1000);
+          }
+
+          function reset() {
+            clearInterval(timer); timer = null; seconds = 0; moves = 0; pairs = 0; first = null; lock = false;
+            movesEl.textContent = '0'; pairsEl.textContent = '0'; timeEl.textContent = '0s'; winEl.textContent = '';
+            board.innerHTML = '';
+            var deck = shuffle(ICONS.concat(ICONS));
+            deck.forEach(function (icon) {
+              var card = document.createElement('div');
+              card.className = 'card';
+              card.dataset.icon = icon;
+              card.innerHTML = '<div class="face front">?</div><div class="face back">' + icon + '</div>';
+              card.addEventListener('click', function () { flip(card); });
+              board.appendChild(card);
+            });
+          }
+
+          function flip(card) {
+            if (lock || card.classList.contains('flipped') || card.classList.contains('matched')) return;
+            startTimer();
+            card.classList.add('flipped');
+            if (!first) { first = card; return; }
+            moves++; movesEl.textContent = moves;
+            if (first.dataset.icon === card.dataset.icon) {
+              first.classList.add('matched'); card.classList.add('matched');
+              first.classList.remove('flipped'); card.classList.remove('flipped');
+              first = null; pairs++; pairsEl.textContent = pairs;
+              if (pairs === 8) {
+                clearInterval(timer); timer = null;
+                winEl.textContent = '🎉 Solved in ' + moves + ' moves and ' + seconds + ' seconds!';
+              }
+            } else {
+              lock = true;
+              var a = first, b = card; first = null;
+              setTimeout(function () {
+                a.classList.remove('flipped'); b.classList.remove('flipped');
+                lock = false;
+              }, 700);
+            }
+          }
+
+          document.getElementById('restart').addEventListener('click', reset);
+          reset();
+        })();
+      </script>
+    </body>
+    </html>
+  </template>
+
+  <template id="tpl-word-lab">
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Word Lab</title>
+      <style>
+        :root { color-scheme: light dark; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+        * { box-sizing: border-box; }
+        body { margin: 0; padding: 24px; background: #f8f9fa; color: #1f1f1f; min-height: 100vh; display: flex; flex-direction: column; align-items: center; }
+        @media (prefers-color-scheme: dark) { body { background: #131314; color: #e3e3e3; } }
+        h1 { font-size: 22px; margin: 0 0 4px; }
+        p.sub { margin: 0 0 18px; opacity: .7; font-size: 14px; text-align: center; }
+        .rows { display: grid; gap: 8px; margin-bottom: 16px; }
+        .row { display: grid; grid-template-columns: repeat(5, 54px); gap: 8px; }
+        .tile { width: 54px; height: 54px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 24px; text-transform: uppercase; border: 2px solid rgba(128,128,128,.35); }
+        @media (prefers-color-scheme: dark) { .tile { border-color: rgba(255,255,255,.22); } }
+        .tile.correct { background: #34a853; border-color: #34a853; color: #fff; }
+        .tile.present { background: #fbbc04; border-color: #fbbc04; color: #202124; }
+        .tile.absent { background: #80868b; border-color: #80868b; color: #fff; }
+        .tile.pop { animation: pop .25s; }
+        @keyframes pop { 50% { transform: scale(1.12); } }
+        .inputrow { display: flex; gap: 8px; }
+        input { width: 220px; border-radius: 12px; border: 1px solid rgba(128,128,128,.35); padding: 12px 14px; font: inherit; text-transform: uppercase; letter-spacing: .2em; background: rgba(255,255,255,.75); color: inherit; }
+        @media (prefers-color-scheme: dark) { input { background: rgba(255,255,255,.06); } }
+        button { font: inherit; border: none; border-radius: 12px; padding: 12px 20px; cursor: pointer; background: #1a73e8; color: #fff; font-weight: 600; }
+        .msg { min-height: 22px; margin-top: 12px; font-size: 14px; font-weight: 600; }
+      </style>
+    </head>
+    <body>
+      <h1>🔤 Word Lab</h1>
+      <p class="sub">Guess the 5-letter word in six tries. Green = right spot, yellow = wrong spot.</p>
+      <div class="rows" id="rows"></div>
+      <div class="inputrow">
+        <input id="guess" maxlength="5" placeholder="CRANE" autocomplete="off" autocapitalize="characters" />
+        <button id="submit">Guess</button>
+      </div>
+      <div class="msg" id="msg"></div>
+      <button id="new" style="margin-top:12px;background:rgba(128,128,128,.2);color:inherit">New word</button>
+      <script>
+        (function () {
+          var WORDS = ['CRANE','PLUMB','SHORE','MIRTH','BLIMP','FJORD','QUILT','VAPOR','GLYPH','ZEBRA','JOKER','WALTZ','NYMPH','CIVIC','FUZZY','PIXEL','ROBOT','LUCID','MANGO','ONION','BRAVE','STORM','CLOUD','FLINT','GRAVY','HONEY','JELLY','KNACK','LEMON','MOTOR','NINJA','OZONE','PEARL','QUOTA','RIVET','SALSA','TOPAZ','ULCER','VIGOR','WHARF','XENON','YACHT','ZESTY'];
+          var secret = '';
+          var row = 0;
+          var rowsEl = document.getElementById('rows');
+          var guessEl = document.getElementById('guess');
+          var msgEl = document.getElementById('msg');
+
+          function newGame() {
+            secret = WORDS[Math.floor(Math.random() * WORDS.length)];
+            row = 0;
+            rowsEl.innerHTML = '';
+            for (var r = 0; r < 6; r++) {
+              var d = document.createElement('div');
+              d.className = 'row';
+              for (var c = 0; c < 5; c++) {
+                var t = document.createElement('div');
+                t.className = 'tile';
+                d.appendChild(t);
+              }
+              rowsEl.appendChild(d);
+            }
+            msgEl.textContent = '';
+            guessEl.value = '';
+            guessEl.disabled = false;
+            document.getElementById('submit').disabled = false;
+            guessEl.focus();
+          }
+
+          function submit() {
+            var g = guessEl.value.trim().toUpperCase();
+            if (!/^[A-Z]{5}$/.test(g)) { msgEl.textContent = 'Enter exactly 5 letters.'; return; }
+            var tiles = rowsEl.children[row].children;
+            var secretArr = secret.split('');
+            var result = ['absent', 'absent', 'absent', 'absent', 'absent'];
+            var remaining = secretArr.slice();
+            for (var i = 0; i < 5; i++) {
+              if (g[i] === secretArr[i]) { result[i] = 'correct'; remaining[i] = null; }
+            }
+            for (var j = 0; j < 5; j++) {
+              if (result[j] !== 'absent') continue;
+              var idx = remaining.indexOf(g[j]);
+              if (idx !== -1) { result[j] = 'present'; remaining[idx] = null; }
+            }
+            for (var k = 0; k < 5; k++) {
+              tiles[k].textContent = g[k];
+              tiles[k].className = 'tile pop ' + result[k];
+            }
+            row++;
+            guessEl.value = '';
+            if (g === secret) {
+              msgEl.textContent = '🎉 Nailed it in ' + row + (row === 1 ? ' try!' : ' tries!');
+              guessEl.disabled = true;
+              document.getElementById('submit').disabled = true;
+            } else if (row === 6) {
+              msgEl.textContent = 'Out of tries — the word was ' + secret + '.';
+              guessEl.disabled = true;
+              document.getElementById('submit').disabled = true;
+            } else {
+              msgEl.textContent = (6 - row) + ' tries left.';
+            }
+            guessEl.focus();
+          }
+
+          document.getElementById('submit').addEventListener('click', submit);
+          guessEl.addEventListener('keydown', function (e) { if (e.key === 'Enter') submit(); });
+          document.getElementById('new').addEventListener('click', newGame);
+          newGame();
+        })();
+      </script>
+    </body>
+    </html>
+  </template>
+
+  <template id="tpl-orbit">
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Orbit Explorer</title>
+      <style>
+        :root { color-scheme: light dark; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+        * { box-sizing: border-box; }
+        body { margin: 0; background: #05060f; color: #e8e9f5; min-height: 100vh; display: flex; flex-direction: column; }
+        header { padding: 18px 24px 6px; }
+        h1 { font-size: 21px; margin: 0 0 4px; }
+        p.sub { margin: 0; opacity: .65; font-size: 13px; }
+        canvas { flex: 1; width: 100%; display: block; cursor: grab; }
+        canvas:active { cursor: grabbing; }
+        .hud { position: fixed; bottom: 20px; left: 20px; display: flex; gap: 10px; flex-wrap: wrap; }
+        .hud button { font: inherit; font-size: 12px; border: 1px solid rgba(255,255,255,.15); border-radius: 999px; padding: 7px 13px; cursor: pointer; background: rgba(20,25,50,.75); color: #e8e9f5; }
+        .hud button.on { background: #8ab4f8; color: #0b1020; border-color: #8ab4f8; }
+        .hint { position: fixed; bottom: 20px; right: 20px; font-size: 11px; opacity: .45; }
+      </style>
+    </head>
+    <body>
+      <header>
+        <h1>🪐 Orbit Explorer</h1>
+        <p class="sub">Drag to orbit the camera. Scroll to zoom. Explore a tiny model solar system.</p>
+      </header>
+      <canvas id="c"></canvas>
+      <div class="hud">
+        <button id="pause">⏸ Pause time</button>
+        <button id="labels" class="on">🏷 Labels</button>
+        <button id="trails" class="on">✨ Trails</button>
+      </div>
+      <div class="hint">3D projection on a 2D canvas · no libraries</div>
+      <script>
+        (function () {
+          var c = document.getElementById('c');
+          var ctx = c.getContext('2d');
+          var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+          function resize() {
+            W = window.innerWidth; H = window.innerHeight - 70;
+            c.width = W * dpr; c.height = H * dpr;
+            c.style.width = W + 'px'; c.style.height = H + 'px';
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          }
+          window.addEventListener('resize', resize);
+          resize();
+
+          var planets = [
+            { name: 'Mercury', r: 0.4, dist: 55, speed: 1.6, color: '#b8b0a8', angle: 0.4 },
+            { name: 'Venus',   r: 0.62, dist: 80, speed: 1.18, color: '#e8b96d', angle: 2.1 },
+            { name: 'Earth',   r: 0.66, dist: 108, speed: 1.0, color: '#4d8de8', angle: 4.0 },
+            { name: 'Mars',    r: 0.5, dist: 136, speed: 0.8, color: '#d9654a', angle: 5.2 },
+            { name: 'Jupiter', r: 1.5, dist: 186, speed: 0.44, color: '#d8a56b', angle: 1.2 },
+            { name: 'Saturn',  r: 1.25, dist: 232, speed: 0.32, color: '#e6d28f', angle: 3.3, ring: true },
+            { name: 'Uranus',  r: 0.85, dist: 272, speed: 0.23, color: '#8fd6e0', angle: 0.8 },
+            { name: 'Neptune', r: 0.82, dist: 306, speed: 0.18, color: '#5a7fe0', angle: 2.7 }
+          ];
+          var stars = [];
+          for (var i = 0; i < 260; i++) {
+            stars.push({ x: (Math.random() - 0.5) * 900, y: (Math.random() - 0.5) * 700, z: (Math.random() - 0.5) * 900, s: Math.random() * 1.3 + 0.3 });
+          }
+
+          var yaw = 0.6, pitch = 0.45, zoom = 1.0;
+          var paused = false, showLabels = true, showTrails = true;
+          var drag = null;
+          var trails = planets.map(function () { return []; });
+
+          c.addEventListener('pointerdown', function (e) {
+            if (typeof e.clientX !== 'number' || typeof e.clientY !== 'number') return;
+            drag = { x: e.clientX, y: e.clientY };
+            if (typeof c.setPointerCapture === 'function') {
+              try { c.setPointerCapture(e.pointerId); } catch (err) { /* not critical */ }
+            }
+          });
+          c.addEventListener('pointermove', function (e) {
+            if (!drag || typeof e.clientX !== 'number' || typeof e.clientY !== 'number') return;
+            yaw += (e.clientX - drag.x) * 0.008;
+            pitch += (e.clientY - drag.y) * 0.006;
+            pitch = Math.max(-1.4, Math.min(1.4, pitch));
+            drag = { x: e.clientX, y: e.clientY };
+          });
+          c.addEventListener('pointerup', function () { drag = null; });
+          c.addEventListener('wheel', function (e) {
+            e.preventDefault();
+            zoom = Math.max(0.35, Math.min(3, zoom * (e.deltaY > 0 ? 0.92 : 1.08)));
+          }, { passive: false });
+
+          function project(x, y, z) {
+            // rotate around Y (yaw), then X (pitch)
+            var cy = Math.cos(yaw), sy = Math.sin(yaw);
+            var x1 = x * cy - z * sy;
+            var z1 = x * sy + z * cy;
+            var cp = Math.cos(pitch), sp = Math.sin(pitch);
+            var y1 = y * cp - z1 * sp;
+            var z2 = y * sp + z1 * cp;
+            var persp = 700 / (700 + z2);
+            return {
+              x: W / 2 + x1 * persp * zoom,
+              y: H / 2 + y1 * persp * zoom,
+              s: persp * zoom,
+              z: z2
+            };
+          }
+
+          var last = performance.now();
+          var t = 0;
+          function frame(now) {
+            var dt = Math.min(0.05, (now - last) / 1000);
+            last = now;
+            if (!paused) {
+              t += dt;
+              planets.forEach(function (p, idx) {
+                p.angle += p.speed * dt * 0.35;
+                var px = Math.cos(p.angle) * p.dist;
+                var pz = Math.sin(p.angle) * p.dist;
+                p._x = px; p._y = 0; p._z = pz;
+                trails[idx].push({ x: px, z: pz });
+                if (trails[idx].length > 260) trails[idx].shift();
+              });
+            }
+
+            // background
+            ctx.fillStyle = '#05060f';
+            ctx.fillRect(0, 0, W, H);
+
+            // stars
+            ctx.fillStyle = '#ffffff';
+            stars.forEach(function (st) {
+              var pr = project(st.x, st.y, st.z);
+              if (pr.s <= 0.05) return;
+              ctx.globalAlpha = Math.min(1, pr.s * 0.9) * 0.8;
+              ctx.beginPath();
+              ctx.arc(pr.x, pr.y, st.s * pr.s, 0, Math.PI * 2);
+              ctx.fill();
+            });
+            ctx.globalAlpha = 1;
+
+            // sun
+            var sun = project(0, 0, 0);
+            var sunGrad = ctx.createRadialGradient(sun.x, sun.y, 0, sun.x, sun.y, 70 * sun.s);
+            sunGrad.addColorStop(0, 'rgba(255,230,150,1)');
+            sunGrad.addColorStop(0.25, 'rgba(255,180,60,.9)');
+            sunGrad.addColorStop(1, 'rgba(255,120,20,0)');
+            ctx.fillStyle = sunGrad;
+            ctx.beginPath(); ctx.arc(sun.x, sun.y, 70 * sun.s, 0, Math.PI * 2); ctx.fill();
+
+            // orbits
+            var samples = 96;
+            planets.forEach(function (p) {
+              ctx.beginPath();
+              for (var i = 0; i <= samples; i++) {
+                var a = (i / samples) * Math.PI * 2;
+                var pr = project(Math.cos(a) * p.dist, 0, Math.sin(a) * p.dist);
+                if (i === 0) ctx.moveTo(pr.x, pr.y); else ctx.lineTo(pr.x, pr.y);
+              }
+              ctx.strokeStyle = 'rgba(255,255,255,.10)';
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            });
+
+            // trails
+            if (showTrails) {
+              planets.forEach(function (p, idx) {
+                var tr = trails[idx];
+                if (tr.length < 2) return;
+                ctx.beginPath();
+                for (var i = 0; i < tr.length; i++) {
+                  var pr = project(tr[i].x, 0, tr[i].z);
+                  if (i === 0) ctx.moveTo(pr.x, pr.y); else ctx.lineTo(pr.x, pr.y);
+                }
+                ctx.strokeStyle = p.color;
+                ctx.globalAlpha = 0.35;
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+                ctx.globalAlpha = 1;
+              });
+            }
+
+            // planets sorted by depth (far first)
+            var drawList = planets.map(function (p) {
+              var px = p._x !== undefined ? p._x : Math.cos(p.angle) * p.dist;
+              var pz = p._z !== undefined ? p._z : Math.sin(p.angle) * p.dist;
+              return { p: p, pr: project(px, 0, pz), px: px, pz: pz };
+            }).sort(function (a, b) { return b.pr.z - a.pr.z; });
+
+            drawList.forEach(function (item) {
+              var p = item.p, pr = item.pr;
+              var radius = 26 * p.r * pr.s;
+              if (p.ring) {
+                ctx.save();
+                ctx.translate(pr.x, pr.y);
+                ctx.scale(1, 0.32);
+                ctx.beginPath();
+                ctx.arc(0, 0, radius * 1.9, 0, Math.PI * 2);
+                ctx.strokeStyle = 'rgba(230,210,143,.7)';
+                ctx.lineWidth = Math.max(2, radius * 0.35);
+                ctx.stroke();
+                ctx.restore();
+              }
+              var g = ctx.createRadialGradient(pr.x - radius * 0.35, pr.y - radius * 0.35, radius * 0.1, pr.x, pr.y, radius);
+              g.addColorStop(0, '#ffffff');
+              g.addColorStop(0.25, p.color);
+              g.addColorStop(1, shade(p.color));
+              ctx.fillStyle = g;
+              ctx.beginPath(); ctx.arc(pr.x, pr.y, radius, 0, Math.PI * 2); ctx.fill();
+
+              if (showLabels) {
+                ctx.fillStyle = 'rgba(232,233,245,.85)';
+                ctx.font = '12px system-ui, sans-serif';
+                ctx.fillText(p.name, pr.x + radius + 6, pr.y + 4);
+              }
+            });
+
+            requestAnimationFrame(frame);
+          }
+
+          function shade(hex) {
+            var n = parseInt(hex.slice(1), 16);
+            var r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+            return 'rgb(' + Math.floor(r * 0.35) + ',' + Math.floor(g * 0.35) + ',' + Math.floor(b * 0.35) + ')';
+          }
+
+          document.getElementById('pause').addEventListener('click', function () {
+            paused = !paused;
+            this.textContent = paused ? '▶ Resume time' : '⏸ Pause time';
+            this.classList.toggle('on', paused);
+          });
+          document.getElementById('labels').addEventListener('click', function () {
+            showLabels = !showLabels;
+            this.classList.toggle('on', showLabels);
+          });
+          document.getElementById('trails').addEventListener('click', function () {
+            showTrails = !showTrails;
+            this.classList.toggle('on', showTrails);
+          });
+
+          requestAnimationFrame(frame);
+        })();
+      </script>
+    </body>
+    </html>
+  </template>
+
+  <template id="tpl-idea-forge">
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Idea Forge</title>
+      <style>
+        :root { color-scheme: light dark; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+        * { box-sizing: border-box; }
+        body { margin: 0; padding: 24px; background: #f8f9fa; color: #1f1f1f; min-height: 100vh; }
+        @media (prefers-color-scheme: dark) { body { background: #131314; color: #e3e3e3; } }
+        h1 { font-size: 22px; margin: 0 0 4px; }
+        p.sub { margin: 0 0 18px; opacity: .7; font-size: 14px; }
+        .top { display: flex; gap: 10px; align-items: center; margin-bottom: 18px; flex-wrap: wrap; }
+        button { font: inherit; border: none; border-radius: 999px; padding: 12px 22px; cursor: pointer; background: #f9ab00; color: #202124; font-weight: 700; }
+        button:hover { filter: brightness(1.06); }
+        button.ghost { background: rgba(128,128,128,.15); color: inherit; font-weight: 600; }
+        .idea { background: rgba(255,255,255,.75); border: 1px solid rgba(128,128,128,.25); border-radius: 16px; padding: 16px 18px; margin-bottom: 12px; animation: rise .25s ease; }
+        @media (prefers-color-scheme: dark) { .idea { background: rgba(255,255,255,.05); } }
+        @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+        .idea h3 { margin: 0 0 6px; font-size: 17px; }
+        .idea p { margin: 0 0 10px; opacity: .8; font-size: 14px; line-height: 1.5; }
+        .idea .row { display: flex; gap: 8px; }
+        .idea .row button { padding: 6px 13px; font-size: 12px; }
+        .shortlist { margin-top: 22px; }
+        .shortlist h2 { font-size: 16px; margin: 0 0 8px; }
+        .shortlist ul { margin: 0; padding-left: 18px; font-size: 14px; opacity: .85; line-height: 1.6; }
+        .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #1f1f1f; color: #fff; padding: 9px 16px; border-radius: 999px; font-size: 13px; opacity: 0; transition: opacity .2s; }
+        .toast.show { opacity: 1; }
+      </style>
+    </head>
+    <body>
+      <h1>💡 Idea Forge</h1>
+      <p class="sub">Press the button to remix a subject, a format, and a twist into a fresh project brief.</p>
+      <div class="top">
+        <button id="spin">⚡ Spin ideas</button>
+        <button class="ghost" id="more">Add another round</button>
+      </div>
+      <div id="ideas"></div>
+      <div class="shortlist">
+        <h2>Your shortlist</h2>
+        <ul id="saved"><li style="opacity:.5">Nothing pinned yet — tap “Pin to shortlist” on any idea.</li></ul>
+      </div>
+      <div class="toast" id="toast">Copied pitch</div>
+      <script>
+        (function () {
+          var SUBJECTS = ['a community garden', 'a neighborhood library', 'your morning routine', 'a local café', 'the night sky', 'a recycled bicycle', 'a kitchen pantry', 'a rainy afternoon', 'a houseplant', 'a city bus route', 'a family recipe', 'an old notebook'];
+          var FORMATS = ['a tiny mobile app', 'a printable zine', 'a wall poster', 'a board game', 'a podcast series', 'a browser toy', 'a photo essay', 'a one-page website', 'a sticker pack', 'a guided walking tour'];
+          var TWISTS = ['with a countdown timer', 'for two players', 'using only found objects', 'that runs offline', 'with a kind surprise at the end', 'that gets better the longer you wait', 'with a strict 10-minute limit', 'shaped by the weather', 'that tells a story backwards', 'with a hidden puzzle'];
+          var ideasEl = document.getElementById('ideas');
+          var savedEl = document.getElementById('saved');
+          var toastEl = document.getElementById('toast');
+          var shortlist = [];
+          function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+          function spin() {
+            ideasEl.innerHTML = '';
+            for (var i = 0; i < 3; i++) {
+              (function () {
+                var idea = {
+                  subject: pick(SUBJECTS), format: pick(FORMATS), twist: pick(TWISTS)
+                };
+                var title = capitalize(idea.format) + ' about ' + idea.subject;
+                var pitch = 'Make ' + idea.format + ' about ' + idea.subject + ' ' + idea.twist + '.';
+                var el = document.createElement('div');
+                el.className = 'idea';
+                el.innerHTML = '<h3></h3><p></p><div class="row"><button class="copy">Copy pitch</button><button class="ghost pin">Pin to shortlist</button></div>';
+                el.querySelector('h3').textContent = title;
+                el.querySelector('p').textContent = pitch;
+                el.querySelector('.copy').addEventListener('click', function () {
+                  if (navigator.clipboard) navigator.clipboard.writeText(pitch).catch(function () {});
+                  toast('Copied pitch');
+                });
+                el.querySelector('.pin').addEventListener('click', function () {
+                  shortlist.push(pitch);
+                  renderSaved();
+                  toast('Pinned to shortlist');
+                });
+                ideasEl.appendChild(el);
+              })();
+            }
+            ideasEl.dataset.count = String((+ideasEl.dataset.count || 0) + 3);
+          }
+          function capitalize(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+          function renderSaved() {
+            if (!shortlist.length) return;
+            savedEl.innerHTML = '';
+            shortlist.forEach(function (p) {
+              var li = document.createElement('li');
+              li.textContent = p;
+              savedEl.appendChild(li);
+            });
+          }
+          function toast(msg) {
+            toastEl.textContent = msg;
+            toastEl.classList.add('show');
+            setTimeout(function () { toastEl.classList.remove('show'); }, 1400);
+          }
+          document.getElementById('spin').addEventListener('click', spin);
+          document.getElementById('more').addEventListener('click', spin);
+          spin();
+        })();
+      </script>
+    </body>
+    </html>
+  </template>
+
+  <template id="tpl-mood-mixer">
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Mood Mixer</title>
+      <style>
+        :root { color-scheme: light dark; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+        * { box-sizing: border-box; }
+        body { margin: 0; background: #0e0f1a; color: #e8e9f5; min-height: 100vh; display: flex; flex-direction: column; }
+        header { padding: 20px 24px 8px; }
+        h1 { font-size: 22px; margin: 0 0 4px; }
+        p.sub { margin: 0; opacity: .65; font-size: 13.5px; }
+        .stage { position: relative; flex: 1; min-height: 320px; overflow: hidden; }
+        canvas { width: 100%; height: 100%; display: block; }
+        .controls { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; padding: 16px 24px 22px; background: rgba(10,12,26,.85); }
+        label { font-size: 12px; opacity: .8; display: flex; flex-direction: column; gap: 5px; }
+        input[type=color] { width: 46px; height: 32px; border: 1px solid rgba(255,255,255,.2); border-radius: 8px; background: none; padding: 0; cursor: pointer; }
+        input[type=range] { width: 120px; accent-color: #8ab4f8; }
+        button { font: inherit; border: none; border-radius: 999px; padding: 9px 16px; cursor: pointer; background: rgba(255,255,255,.12); color: inherit; font-weight: 600; font-size: 13px; }
+        button:hover { background: rgba(255,255,255,.2); }
+        button.primary { background: #8ab4f8; color: #0b1020; }
+      </style>
+    </head>
+    <body>
+      <header>
+        <h1>🌈 Mood Mixer</h1>
+        <p class="sub">Blend up to three colors into a slow, breathing ambient gradient. Try presets or roll your own.</p>
+      </header>
+      <div class="stage"><canvas id="c"></canvas></div>
+      <div class="controls">
+        <label>Color 1 <input type="color" id="c1" value="#4285f4" /></label>
+        <label>Color 2 <input type="color" id="c2" value="#9b72cb" /></label>
+        <label>Color 3 <input type="color" id="c3" value="#d96570" /></label>
+        <label>Speed <input type="range" id="speed" min="0" max="100" value="40" /></label>
+        <button id="random">🎲 Randomize</button>
+        <button id="preset" class="primary">Preset: Aurora</button>
+        <button id="pause">⏸ Pause</button>
+      </div>
+      <script>
+        (function () {
+          var c = document.getElementById('c');
+          var ctx = c.getContext('2d');
+          var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+          function resize() {
+            var r = c.parentElement.getBoundingClientRect();
+            W = Math.max(300, r.width); H = Math.max(240, r.height);
+            c.width = W * dpr; c.height = H * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          }
+          window.addEventListener('resize', resize);
+          resize();
+
+          var blobs = [
+            { c: '#4285f4', x: 0.28, y: 0.42, r: 0.55, sx: 0.00021, sy: 0.00017, ph: 0 },
+            { c: '#9b72cb', x: 0.68, y: 0.34, r: 0.52, sx: -0.00018, sy: 0.00023, ph: 2 },
+            { c: '#d96570', x: 0.5, y: 0.7, r: 0.5, sx: 0.00016, sy: -0.0002, ph: 4 }
+          ];
+          var colors = ['#4285f4', '#9b72cb', '#d96570'];
+          var paused = false;
+          var t = 0;
+
+          function hexToRgb(h) {
+            var n = parseInt(h.slice(1), 16);
+            return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+          }
+          var rgb = colors.map(hexToRgb);
+
+          function syncColors() {
+            colors = [document.getElementById('c1').value, document.getElementById('c2').value, document.getElementById('c3').value];
+            rgb = colors.map(hexToRgb);
+            blobs.forEach(function (b, i) { b.c = colors[i]; });
+          }
+          ['c1', 'c2', 'c3'].forEach(function (id) {
+            document.getElementById(id).addEventListener('input', syncColors);
+          });
+
+          function frame() {
+            requestAnimationFrame(frame);
+            var speed = document.getElementById('speed').value / 100;
+            if (!paused) t += 0.6 + speed * 3.2;
+            ctx.fillStyle = '#0a0c1c';
+            ctx.fillRect(0, 0, W, H);
+            ctx.globalCompositeOperation = 'lighter';
+            blobs.forEach(function (b, i) {
+              var bx = (b.x + Math.sin(t * b.sx + b.ph) * 0.16) * W;
+              var by = (b.y + Math.cos(t * b.sy + b.ph) * 0.14) * H;
+              var br = b.r * Math.max(W, H) * (0.85 + 0.15 * Math.sin(t * 0.0009 + i * 2));
+              var g = ctx.createRadialGradient(bx, by, 0, bx, by, br);
+              var col = rgb[i];
+              g.addColorStop(0, 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',0.95)');
+              g.addColorStop(0.55, 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',0.28)');
+              g.addColorStop(1, 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',0)');
+              ctx.fillStyle = g;
+              ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2); ctx.fill();
+            });
+            ctx.globalCompositeOperation = 'source-over';
+            c.dataset.colors = colors.join(',');
+          }
+
+          var PRESETS = [
+            ['#4285f4', '#9b72cb', '#d96570'],
+            ['#00c9a7', '#4dd0e1', '#845ec2'],
+            ['#ff9a8b', '#ff6a88', '#ff99ac'],
+            ['#f6d365', '#fda085', '#f5576c'],
+            ['#0f2027', '#2c5364', '#8ab4f8']
+          ];
+          var presetIdx = 0;
+          document.getElementById('preset').addEventListener('click', function () {
+            presetIdx = (presetIdx + 1) % PRESETS.length;
+            var p = PRESETS[presetIdx];
+            ['c1', 'c2', 'c3'].forEach(function (id, i) { document.getElementById(id).value = p[i]; });
+            syncColors();
+          });
+          document.getElementById('random').addEventListener('click', function () {
+            var vals = ['c1', 'c2', 'c3'].map(function () {
+              return '#' + Math.floor(Math.random() * 0xffffff).toString(16).padStart(6, '0');
+            });
+            ['c1', 'c2', 'c3'].forEach(function (id, i) { document.getElementById(id).value = vals[i]; });
+            syncColors();
+          });
+          document.getElementById('pause').addEventListener('click', function () {
+            paused = !paused;
+            this.textContent = paused ? '▶ Resume' : '⏸ Pause';
+          });
+
+          syncColors();
+          requestAnimationFrame(frame);
+        })();
+      </script>
+    </body>
+    </html>
+  </template>
+
+  <template id="tpl-code-kata">
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Code Kata Coach</title>
+      <style>
+        :root { color-scheme: light dark; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+        * { box-sizing: border-box; }
+        body { margin: 0; padding: 24px; background: #f8f9fa; color: #1f1f1f; min-height: 100vh; }
+        @media (prefers-color-scheme: dark) { body { background: #131314; color: #e3e3e3; } }
+        h1 { font-size: 22px; margin: 0 0 4px; }
+        p.sub { margin: 0 0 16px; opacity: .7; font-size: 14px; }
+        .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+        .tabs button { font: inherit; border: none; border-radius: 999px; padding: 8px 15px; cursor: pointer; background: rgba(128,128,128,.15); color: inherit; font-size: 13px; font-weight: 600; }
+        .tabs button.active { background: #1a73e8; color: #fff; }
+        .brief { background: rgba(255,255,255,.75); border: 1px solid rgba(128,128,128,.25); border-radius: 14px; padding: 16px; margin-bottom: 14px; font-size: 14.5px; line-height: 1.55; }
+        @media (prefers-color-scheme: dark) { .brief { background: rgba(255,255,255,.05); } }
+        .brief code { background: rgba(128,128,128,.18); padding: 1px 6px; border-radius: 6px; font-size: 13px; }
+        textarea { width: 100%; min-height: 170px; border-radius: 14px; border: 1px solid rgba(128,128,128,.35); padding: 14px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; line-height: 1.55; background: rgba(255,255,255,.75); color: inherit; resize: vertical; }
+        @media (prefers-color-scheme: dark) { textarea { background: #1b1c1e; } }
+        .actions { display: flex; gap: 10px; margin: 14px 0; flex-wrap: wrap; }
+        .actions button { font: inherit; border: none; border-radius: 999px; padding: 11px 20px; cursor: pointer; background: #1a73e8; color: #fff; font-weight: 600; }
+        .actions button.ghost { background: rgba(128,128,128,.15); color: inherit; }
+        .results { display: grid; gap: 8px; }
+        .test { display: flex; gap: 10px; align-items: flex-start; padding: 10px 13px; border-radius: 10px; font-size: 13.5px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+        .test.pass { background: #d9f7e2; color: #0d652d; }
+        .test.fail { background: #fce8e6; color: #a50e0e; }
+        @media (prefers-color-scheme: dark) { .test.pass { background: rgba(52,168,83,.22); color: #81c995; } .test.fail { background: rgba(234,67,53,.22); color: #f28b82; } }
+        .status { margin-top: 14px; font-weight: 700; font-size: 14.5px; min-height: 22px; }
+        .streak { font-size: 12.5px; opacity: .65; margin-top: 4px; }
+      </style>
+    </head>
+    <body>
+      <h1>⌨️ Code Kata Coach</h1>
+      <p class="sub">Write a function, run the built-in tests, and grow your streak. Everything executes locally in this sandbox.</p>
+      <div class="tabs" id="tabs"></div>
+      <div class="brief" id="brief"></div>
+      <textarea id="code" spellcheck="false"></textarea>
+      <div class="actions">
+        <button id="run">▶ Run tests</button>
+        <button id="hint" class="ghost">💡 Hint</button>
+        <button id="reset" class="ghost">↺ Reset code</button>
+      </div>
+      <div class="results" id="results"></div>
+      <div class="status" id="status"></div>
+      <div class="streak" id="streak"></div>
+      <script>
+        (function () {
+          var KATAS = [
+            {
+              title: 'Double it',
+              brief: 'Write <code>solve(n)</code> that returns double the number <code>n</code>.',
+              starter: 'function solve(n) {\n  // your code here\n  return n;\n}',
+              tests: [
+                { args: [4], out: 8 },
+                { args: [-3], out: -6 },
+                { args: [0], out: 0 }
+              ],
+              hint: 'Multiplying by 2 is the whole trick — no loops needed.'
+            },
+            {
+              title: 'Sum a range',
+              brief: 'Write <code>solve(a, b)</code> that returns the sum of all integers from <code>a</code> to <code>b</code>, inclusive.',
+              starter: 'function solve(a, b) {\n  // your code here\n  return 0;\n}',
+              tests: [
+                { args: [1, 4], out: 10 },
+                { args: [5, 5], out: 5 },
+                { args: [-2, 2], out: 0 }
+              ],
+              hint: 'A simple loop from a up to b (with <=) will do it.'
+            },
+            {
+              title: 'Title Case',
+              brief: 'Write <code>solve(str)</code> that capitalizes the first letter of every word in a space-separated string.',
+              starter: 'function solve(str) {\n  // your code here\n  return str;\n}',
+              tests: [
+                { args: ['hello world'], out: 'Hello World' },
+                { args: ['code kata coach'], out: 'Code Kata Coach' },
+                { args: ['a'], out: 'A' }
+              ],
+              hint: 'Split on spaces, capitalize each word, then join back together.'
+            }
+          ];
+
+          var current = 0;
+          var solved = {};
+          var tabsEl = document.getElementById('tabs');
+          var briefEl = document.getElementById('brief');
+          var codeEl = document.getElementById('code');
+          var resultsEl = document.getElementById('results');
+          var statusEl = document.getElementById('status');
+          var streakEl = document.getElementById('streak');
+
+          function renderTabs() {
+            tabsEl.innerHTML = '';
+            KATAS.forEach(function (k, i) {
+              var b = document.createElement('button');
+              b.textContent = (solved[i] ? '✓ ' : '') + (i + 1) + '. ' + k.title;
+              if (i === current) b.classList.add('active');
+              b.addEventListener('click', function () { current = i; load(); });
+              tabsEl.appendChild(b);
+            });
+          }
+
+          function load() {
+            var k = KATAS[current];
+            briefEl.innerHTML = k.brief;
+            codeEl.value = k.starter;
+            resultsEl.innerHTML = '';
+            statusEl.textContent = '';
+            renderStreak();
+            renderTabs();
+          }
+
+          function renderStreak() {
+            var n = Object.keys(solved).length;
+            streakEl.textContent = n ? '🔥 Streak: ' + n + ' of ' + KATAS.length + ' katas solved this session' : 'No katas solved yet — pick one and run the tests.';
+          }
+
+          function runTests() {
+            var k = KATAS[current];
+            resultsEl.innerHTML = '';
+            var fn;
+            try {
+              fn = new Function('"use strict";\n' + codeEl.value + '\nreturn typeof solve === "function" ? solve : null;')();
+            } catch (e) {
+              statusEl.textContent = 'Syntax error: ' + e.message;
+              return;
+            }
+            if (typeof fn !== 'function') {
+              statusEl.textContent = 'No function named solve() found.';
+              return;
+            }
+            var allPass = true;
+            k.tests.forEach(function (t) {
+              var row = document.createElement('div');
+              row.className = 'test';
+              var actual, err = null;
+              try { actual = fn.apply(null, t.args); } catch (e) { err = e.message; }
+              var ok = !err && actual === t.out;
+              row.classList.add(ok ? 'pass' : 'fail');
+              row.textContent = (ok ? '✓ ' : '✗ ') + 'solve(' + t.args.map(function (a) { return JSON.stringify(a); }).join(', ') +
+                ') → ' + (err ? 'threw ' + err : JSON.stringify(actual)) + (ok ? '' : ' (expected ' + JSON.stringify(t.out) + ')');
+              resultsEl.appendChild(row);
+              if (!ok) allPass = false;
+            });
+            if (allPass) {
+              solved[current] = true;
+              statusEl.textContent = '🎉 All tests passed!';
+              renderTabs(); renderStreak();
+            } else {
+              statusEl.textContent = 'Not quite — check the failing test above.';
+            }
+          }
+
+          document.getElementById('run').addEventListener('click', runTests);
+          document.getElementById('hint').addEventListener('click', function () {
+            statusEl.textContent = '💡 ' + KATAS[current].hint;
+          });
+          document.getElementById('reset').addEventListener('click', function () {
+            codeEl.value = KATAS[current].starter;
+            resultsEl.innerHTML = '';
+            statusEl.textContent = '';
+          });
+          load();
+        })();
+      </script>
+    </body>
+    </html>
+  </template>
+
+  <template id="tpl-history-lens">
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>History Lens</title>
+      <style>
+        :root { color-scheme: light dark; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+        * { box-sizing: border-box; }
+        body { margin: 0; padding: 24px; background: #f8f9fa; color: #1f1f1f; min-height: 100vh; }
+        @media (prefers-color-scheme: dark) { body { background: #131314; color: #e3e3e3; } }
+        .wrap { max-width: 760px; margin: 0 auto; }
+        h1 { font-size: 22px; margin: 0 0 4px; }
+        p.sub { margin: 0 0 18px; opacity: .7; font-size: 14px; }
+        .searchrow { display: flex; gap: 10px; margin-bottom: 18px; }
+        input { flex: 1; border-radius: 999px; border: 1px solid rgba(128,128,128,.35); padding: 11px 16px; font: inherit; background: rgba(255,255,255,.75); color: inherit; }
+        @media (prefers-color-scheme: dark) { input { background: rgba(255,255,255,.06); } }
+        .timeline { position: relative; padding-left: 26px; }
+        .timeline::before { content: ""; position: absolute; left: 8px; top: 4px; bottom: 4px; width: 2px; background: linear-gradient(#fbbc04, #b06000); border-radius: 2px; }
+        .entry { position: relative; background: rgba(255,255,255,.75); border: 1px solid rgba(128,128,128,.25); border-radius: 14px; margin-bottom: 12px; overflow: hidden; }
+        @media (prefers-color-scheme: dark) { .entry { background: rgba(255,255,255,.05); } }
+        .entry::before { content: ""; position: absolute; left: -22px; top: 20px; width: 12px; height: 12px; border-radius: 50%; background: #fbbc04; border: 2px solid #fff; box-shadow: 0 0 0 2px rgba(176,96,0,.35); }
+        @media (prefers-color-scheme: dark) { .entry::before { border-color: #1e1f20; } }
+        .entry-head { display: flex; gap: 12px; align-items: center; padding: 13px 16px; cursor: pointer; user-select: none; }
+        .year { font-weight: 800; color: #b06000; font-size: 14px; min-width: 44px; }
+        @media (prefers-color-scheme: dark) { .year { color: #fbbc04; } }
+        .entry-title { font-weight: 600; font-size: 15px; flex: 1; }
+        .chev { transition: transform .2s; opacity: .6; }
+        .entry.open .chev { transform: rotate(180deg); }
+        .entry-body { display: none; padding: 0 16px 14px 72px; font-size: 14px; line-height: 1.6; opacity: .85; }
+        .entry.open .entry-body { display: block; }
+        .empty { opacity: .6; padding: 18px 0; }
+      </style>
+    </head>
+    <body>
+      <div class="wrap">
+        <h1>📜 History Lens</h1>
+        <p class="sub">Short timelines of everyday inventions. Search by keyword or decade, tap an entry to expand the story.</p>
+        <div class="searchrow"><input id="q" placeholder="Search: toaster, 1990s, television, …" autocomplete="off" /></div>
+        <div class="timeline" id="timeline"></div>
+        <div class="empty" id="empty" hidden>No entries match that search.</div>
+      </div>
+      <script>
+        (function () {
+          var ENTRIES = [
+            { year: 1909, title: 'Electric toaster', tags: 'kitchen breakfast bread appliance 1900s', body: 'The first commercially successful electric toaster, the General Electric D-12, appeared in 1909. Earlier models only toasted one side of the bread, so you had to flip it by hand — and early heating elements were notoriously temperamental.' },
+            { year: 1927, title: 'Television arrives', tags: 'tv screen broadcast media 1920s video', body: 'Philo Farnsworth demonstrated the first fully electronic television system in 1927. The image was a single blurry line, but it proved the concept that would define home entertainment for the next century.' },
+            { year: 1946, title: 'ENIAC computer', tags: 'computer computing machine 1940s room', body: 'ENIAC weighed about 27 tonnes and filled a room, using roughly 17,000 vacuum tubes. Programming it meant rewiring patch cables by hand — a very different idea of “coding” than typing lines of text.' },
+            { year: 1969, title: 'First internet message', tags: 'internet network arpanet email 1960s online', body: 'The first message sent over ARPANET was meant to be “LOGIN”. The system crashed after “LO”, making the first internet message simply “lo” — like a casual hello across two computers.' },
+            { year: 1973, title: 'Mobile phone call', tags: 'phone mobile cellular communications 1970s', body: 'Engineer Martin Cooper made the first handheld mobile phone call on a New York sidewalk in 1973. The prototype weighed about 1.1 kg, and a full charge lasted around half an hour.' },
+            { year: 1989, title: 'World Wide Web', tags: 'web internet browser website 1980s tim', body: 'Tim Berners-Lee proposed the World Wide Web at CERN in 1989. The first website went live in 1991, and it described — fittingly — how to make a website.' },
+            { year: 1992, title: 'First text message', tags: 'sms phone text messaging 1990s mobile', body: 'The first SMS read “Merry Christmas” and was sent from a computer to a phone in 1992. Text messaging was originally conceived as a way for phone engineers to test their network.' },
+            { year: 2007, title: 'Smartphone era', tags: 'smartphone touchscreen mobile apps 2000s iphone', body: 'The modern smartphone era began in 2007 with a touch-first design that replaced physical keyboards with a screen. Within a decade, the average person carried more computing power than the Apollo moon landers.' }
+          ];
+          var timelineEl = document.getElementById('timeline');
+          var emptyEl = document.getElementById('empty');
+          var qEl = document.getElementById('q');
+
+          function render() {
+            var q = qEl.value.trim().toLowerCase();
+            var list = ENTRIES.filter(function (e) {
+              if (!q) return true;
+              return (e.year + ' ' + e.title + ' ' + e.tags + ' ' + e.body).toLowerCase().indexOf(q) !== -1;
+            });
+            timelineEl.innerHTML = '';
+            emptyEl.hidden = list.length > 0;
+            list.forEach(function (e) {
+              var el = document.createElement('div');
+              el.className = 'entry';
+              el.innerHTML =
+                '<div class="entry-head"><span class="year"></span><span class="entry-title"></span><span class="chev">⌄</span></div>' +
+                '<div class="entry-body"></div>';
+              el.querySelector('.year').textContent = e.year;
+              el.querySelector('.entry-title').textContent = e.title;
+              el.querySelector('.entry-body').textContent = e.body;
+              el.querySelector('.entry-head').addEventListener('click', function () { el.classList.toggle('open'); });
+              timelineEl.appendChild(el);
+            });
+            timelineEl.dataset.count = String(list.length);
+          }
+          qEl.addEventListener('input', render);
+          render();
+        })();
+      </script>
+    </body>
+    </html>
+  </template>
+
+  <template id="tpl-photo-poet">
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Photo Poet</title>
+      <style>
+        :root { color-scheme: light dark; font-family: Georgia, "Times New Roman", serif; }
+        * { box-sizing: border-box; }
+        body { margin: 0; padding: 24px; background: #f8f9fa; color: #1f1f1f; min-height: 100vh; display: flex; justify-content: center; }
+        @media (prefers-color-scheme: dark) { body { background: #131314; color: #e3e3e3; } }
+        .card { width: min(680px, 100%); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+        h1 { font-size: 22px; margin: 0 0 4px; }
+        p.sub { margin: 0 0 18px; opacity: .7; font-size: 14px; }
+        .row { display: flex; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+        input, select { border-radius: 12px; border: 1px solid rgba(128,128,128,.35); padding: 11px 14px; font: inherit; background: rgba(255,255,255,.75); color: inherit; }
+        input { flex: 1; min-width: 200px; }
+        @media (prefers-color-scheme: dark) { input, select { background: rgba(255,255,255,.06); } }
+        button { font: inherit; border: none; border-radius: 999px; padding: 11px 20px; cursor: pointer; background: #34a853; color: #fff; font-weight: 600; }
+        button.copy { background: rgba(128,128,128,.18); color: inherit; }
+        .sug { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+        .sug button { background: rgba(128,128,128,.15); color: inherit; font-weight: 500; padding: 6px 12px; font-size: 12.5px; }
+        .poem { background: rgba(255,255,255,.8); border: 1px solid rgba(128,128,128,.25); border-radius: 18px; padding: 30px 26px; font-family: Georgia, "Times New Roman", serif; font-size: 18px; line-height: 1.9; white-space: pre-wrap; min-height: 180px; box-shadow: 0 8px 26px rgba(0,0,0,.06); }
+        @media (prefers-color-scheme: dark) { .poem { background: rgba(255,255,255,.05); } }
+        .poem .title { display: block; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; opacity: .55; margin-bottom: 14px; font-family: system-ui, sans-serif; font-weight: 700; }
+        .actions { display: flex; gap: 10px; margin-top: 14px; }
+        .hint { font-size: 12px; opacity: .6; margin-top: 10px; font-family: system-ui, sans-serif; }
+      </style>
+    </head>
+    <body>
+      <div class="card">
+        <h1>🪶 Photo Poet</h1>
+        <p class="sub">Drop in a few keywords and get a short poem in a classic form. Same words in, same poem out.</p>
+        <div class="row">
+          <input id="words" placeholder="one noun, one verb, one feeling — e.g. ocean shimmer quiet" autocomplete="off" />
+          <select id="form">
+            <option value="haiku">Haiku</option>
+            <option value="limerick">Limerick</option>
+            <option value="free">Free verse</option>
+          </select>
+        </div>
+        <div class="sug">
+          <button data-w="ocean shimmer quiet">🌊 ocean shimmer quiet</button>
+          <button data-w="lantern glow gentle">🏮 lantern glow gentle</button>
+          <button data-w="mountain breathe steady">🏔️ mountain breathe steady</button>
+          <button data-w="city hum restless">🌃 city hum restless</button>
+        </div>
+        <div class="poem" id="poem"><span class="title">Your poem will appear here</span>Type three words and press Write poem.</div>
+        <div class="actions">
+          <button id="write">✒️ Write poem</button>
+          <button id="copy" class="copy">Copy poem</button>
+        </div>
+        <div class="hint" id="hint">Tip: pick one concrete noun, one verb, and one feeling for the strongest haiku.</div>
+      </div>
+      <script>
+        (function () {
+          var wordsEl = document.getElementById('words');
+          var formEl = document.getElementById('form');
+          var poemEl = document.getElementById('poem');
+          var hintEl = document.getElementById('hint');
+          var lastPoem = '';
+
+          function hash(s) {
+            var h = 2166136261;
+            for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+            return h >>> 0;
+          }
+          function rng(seed) {
+            return function () {
+              seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+              var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+              t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+              return ((t ^ t >>> 14) >>> 0) / 4294967296;
+            };
+          }
+          function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+          function write() {
+            var raw = wordsEl.value.trim();
+            if (!raw) { wordsEl.focus(); return; }
+            var parts = raw.split(/[\s,]+/).filter(Boolean).slice(0, 5);
+            while (parts.length < 3) parts.push(['light', 'drift', 'still'][parts.length % 3]);
+            var w1 = parts[0].toLowerCase(), w2 = parts[1].toLowerCase(), w3 = parts[2].toLowerCase();
+            var form = formEl.value;
+            var rand = rng(hash(w1 + '|' + w2 + '|' + w3 + '|' + form));
+            var lines = [];
+
+            if (form === 'haiku') {
+              var openers = ['Soft ' + w1 + ' arrives', w1 + ' waits in the ' + w2, 'A ' + w1 + ' at dusk'];
+              var middles = [w2 + ' and ' + w3 + ' together', 'where ' + w3 + ' ' + w2 + ' slowly', 'the ' + w2 + ' holds its ' + w3];
+              var closers = ['and everything ' + w3, 'quiet, ' + w3 + ', here', 'breathing ' + w3 + ' air'];
+              lines = [openers[Math.floor(rand() * 3)], middles[Math.floor(rand() * 3)], closers[Math.floor(rand() * 3)]];
+            } else if (form === 'limerick') {
+              lines = [
+                'There once was a ' + w1 + ' so ' + w3 + ',',
+                'whose ' + w2 + ' was perfectly fine,',
+                'It would ' + w2 + ' all day,',
+                'in a ' + w3 + ' sort of way,',
+                'and end with a ' + w1 + ' in line.'
+              ];
+            } else {
+              lines = [
+                cap(w1) + ',',
+                'you ' + w2 + ' like ' + w3 + ' light through a window,',
+                'and I keep thinking about the way',
+                w3 + ' turns into ' + w2 + ' when nobody is watching.',
+                '',
+                'Some days the ' + w1 + ' is enough.'
+              ];
+            }
+            lastPoem = lines.join('\n');
+            poemEl.innerHTML = '';
+            var t = document.createElement('span');
+            t.className = 'title';
+            t.textContent = form === 'haiku' ? 'Haiku · 3 lines' : form === 'limerick' ? 'Limerick · 5 lines' : 'Free verse';
+            poemEl.appendChild(t);
+            poemEl.appendChild(document.createTextNode(lastPoem));
+            poemEl.dataset.form = form;
+            hintEl.textContent = 'Seed: ' + hash(w1 + '|' + w2 + '|' + w3) + ' · deterministic, so the same three words always return this exact poem.';
+          }
+
+          document.getElementById('write').addEventListener('click', write);
+          wordsEl.addEventListener('keydown', function (e) { if (e.key === 'Enter') write(); });
+          document.querySelectorAll('.sug button').forEach(function (b) {
+            b.addEventListener('click', function () { wordsEl.value = b.dataset.w; write(); });
+          });
+          document.getElementById('copy').addEventListener('click', function () {
+            if (navigator.clipboard) navigator.clipboard.writeText(lastPoem).catch(function () {});
+            hintEl.textContent = 'Copied poem to clipboard.';
+          });
+
+          wordsEl.value = 'lantern glow gentle';
+          write();
+        })();
+      </script>
+    </body>
+    </html>
+  </template>
+
+  <template id="tpl-night-sky">
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Night Sky Atlas</title>
+      <style>
+        :root { color-scheme: light dark; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+        * { box-sizing: border-box; }
+        body { margin: 0; background: #060a18; color: #e8e9f5; min-height: 100vh; display: flex; flex-direction: column; }
+        header { padding: 18px 24px 6px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+        h1 { font-size: 21px; margin: 0 0 4px; }
+        p.sub { margin: 0; opacity: .65; font-size: 13px; }
+        .controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+        .controls button { font: inherit; font-size: 12px; border: 1px solid rgba(255,255,255,.15); border-radius: 999px; padding: 7px 13px; cursor: pointer; background: rgba(20,25,50,.75); color: #e8e9f5; }
+        .controls button.on { background: #8ab4f8; color: #0b1020; border-color: #8ab4f8; }
+        .controls label { font-size: 11.5px; opacity: .75; display: flex; align-items: center; gap: 6px; }
+        .controls input[type=range] { width: 110px; accent-color: #8ab4f8; }
+        .stage { flex: 1; min-height: 340px; }
+        canvas { width: 100%; height: 100%; display: block; cursor: grab; }
+        canvas:active { cursor: grabbing; }
+        .readout { position: fixed; bottom: 16px; left: 20px; font-size: 11.5px; opacity: .6; }
+      </style>
+    </head>
+    <body>
+      <header>
+        <div>
+          <h1>🔭 Night Sky Atlas</h1>
+          <p class="sub">Drag to spin the sky chart. Planets, constellations, and bright stars drift across the night dome.</p>
+        </div>
+        <div class="controls">
+          <button id="spinBtn" class="on">▶ Auto-spin</button>
+          <button id="conBtn" class="on">✦ Constellations</button>
+          <button id="plBtn" class="on">● Planets</button>
+          <button id="labBtn" class="on">🏷 Labels</button>
+          <label>Time <input type="range" id="time" min="0" max="24" step="0.1" value="22" /></label>
+        </div>
+      </header>
+      <div class="stage"><canvas id="c"></canvas></div>
+      <div class="readout" id="readout"></div>
+      <script>
+        (function () {
+          var c = document.getElementById('c');
+          var ctx = c.getContext('2d');
+          var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+          function resize() {
+            var r = c.parentElement.getBoundingClientRect();
+            W = Math.max(320, r.width); H = Math.max(300, r.height);
+            c.width = W * dpr; c.height = H * dpr; c.style.width = W + 'px'; c.style.height = H + 'px';
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          }
+          window.addEventListener('resize', resize);
+          resize();
+
+          // seeded random for star field
+          var seed = 1337;
+          function rnd() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
+          var stars = [];
+          for (var i = 0; i < 340; i++) {
+            stars.push({
+              az: rnd() * Math.PI * 2,
+              alt: Math.acos(rnd()) * 0.92 + 0.05,
+              mag: 0.4 + rnd() * 1.7
+            });
+          }
+          // Constellation shapes defined in sky coordinates (azimuth radians, altitude 0..1)
+          var CONSTELLATIONS = [
+            { name: 'Orion', pts: [[0.9, 0.42], [0.98, 0.5], [1.06, 0.46], [1.13, 0.55], [0.95, 0.68], [1.02, 0.72], [0.9, 0.8]] },
+            { name: 'Big Dipper', pts: [[2.1, 0.35], [2.2, 0.42], [2.3, 0.38], [2.38, 0.46], [2.33, 0.56], [2.22, 0.58], [2.12, 0.5]] },
+            { name: 'Cassiopeia', pts: [[3.5, 0.5], [3.6, 0.58], [3.72, 0.52], [3.82, 0.6], [3.95, 0.54]] },
+            { name: 'Scorpius', pts: [[4.6, 0.48], [4.68, 0.56], [4.78, 0.57], [4.88, 0.68], [5.0, 0.7]] }
+          ];
+          var PLANETS = [
+            { name: 'Venus', az: 0.6, alt: 0.5, color: '#ffe9a8', r: 5, phase: 0.1 },
+            { name: 'Mars', az: 2.6, alt: 0.62, color: '#ff8a65', r: 4, phase: 0.6 },
+            { name: 'Jupiter', az: 4.3, alt: 0.38, color: '#ffd180', r: 5.5, phase: 0.9 },
+            { name: 'Saturn', az: 5.4, alt: 0.72, color: '#eceff1', r: 4.5, phase: 0.4 }
+          ];
+
+          var yaw = 0, pitch = 0.18, autoSpin = true, showConst = true, showPlanets = true, showLabels = true;
+          var drag = null;
+          var hour = 22;
+
+          c.addEventListener('pointerdown', function (e) {
+            if (typeof e.clientX !== 'number' || typeof e.clientY !== 'number') return;
+            drag = { x: e.clientX, y: e.clientY };
+            if (typeof c.setPointerCapture === 'function') { try { c.setPointerCapture(e.pointerId); } catch (err) {} }
+          });
+          c.addEventListener('pointermove', function (e) {
+            if (!drag || typeof e.clientX !== 'number' || typeof e.clientY !== 'number') return;
+            yaw += (e.clientX - drag.x) * 0.006;
+            pitch += (e.clientY - drag.y) * 0.004;
+            pitch = Math.max(-0.1, Math.min(1.1, pitch));
+            drag = { x: e.clientX, y: e.clientY };
+          });
+          c.addEventListener('pointerup', function () { drag = null; });
+          c.addEventListener('pointercancel', function () { drag = null; });
+
+          document.getElementById('spinBtn').addEventListener('click', function () {
+            autoSpin = !autoSpin; this.classList.toggle('on', autoSpin);
+          });
+          document.getElementById('conBtn').addEventListener('click', function () {
+            showConst = !showConst; this.classList.toggle('on', showConst);
+          });
+          document.getElementById('plBtn').addEventListener('click', function () {
+            showPlanets = !showPlanets; this.classList.toggle('on', showPlanets);
+          });
+          document.getElementById('labBtn').addEventListener('click', function () {
+            showLabels = !showLabels; this.classList.toggle('on', showLabels);
+          });
+          document.getElementById('time').addEventListener('input', function () {
+            hour = parseFloat(this.value);
+          });
+
+          function skyToScreen(az, alt) {
+            // simple dome projection: project azimuth/elevation onto canvas with camera yaw/pitch
+            var a = az - yaw;
+            var X = Math.cos(alt) * Math.sin(a);
+            var Z = Math.cos(alt) * Math.cos(a);
+            var Y = Math.sin(alt);
+            var cy = Math.cos(pitch), sy = Math.sin(pitch);
+            var Y2 = Y * cy - Z * sy;
+            var Z2 = Y * sy + Z * cy;
+            return {
+              x: W * 0.5 + X * W * 0.48,
+              y: H * 0.58 - Y2 * H * 0.62,
+              z: Z2
+            };
+          }
+
+          var last = performance.now();
+          function frame(now) {
+            var dt = Math.min(0.05, (now - last) / 1000);
+            last = now;
+            if (autoSpin && !drag) yaw += dt * 0.07;
+
+            // sky gradient
+            var g = ctx.createLinearGradient(0, 0, 0, H);
+            g.addColorStop(0, '#060a18');
+            g.addColorStop(0.65, '#0d1730');
+            g.addColorStop(1, '#132448');
+            ctx.fillStyle = g;
+            ctx.fillRect(0, 0, W, H);
+
+            // horizon glow
+            var hg = ctx.createRadialGradient(W / 2, H * 1.05, 10, W / 2, H * 1.05, H * 0.55);
+            hg.addColorStop(0, 'rgba(80,130,220,.35)');
+            hg.addColorStop(1, 'rgba(80,130,220,0)');
+            ctx.fillStyle = hg;
+            ctx.fillRect(0, 0, W, H);
+
+            // stars
+            stars.forEach(function (s) {
+              var p = skyToScreen(s.az, s.alt);
+              if (p.z < 0.02) return;
+              var r = s.mag * 0.9 * Math.min(1, p.z + 0.3);
+              var tw = 0.65 + 0.35 * Math.sin(now * 0.0016 + s.az * 20);
+              ctx.globalAlpha = Math.max(0.08, tw * Math.min(1, p.z + 0.25));
+              ctx.fillStyle = '#ffffff';
+              ctx.beginPath(); ctx.arc(p.x, p.y, Math.max(0.5, r), 0, Math.PI * 2); ctx.fill();
+            });
+            ctx.globalAlpha = 1;
+
+            // constellations
+            if (showConst) {
+              CONSTELLATIONS.forEach(function (con) {
+                var pts = con.pts.map(function (pt) {
+                  return { p: skyToScreen(pt[0], pt[1]) };
+                });
+                ctx.strokeStyle = 'rgba(138,180,248,.45)';
+                ctx.lineWidth = 1.2;
+                ctx.beginPath();
+                pts.forEach(function (o, i) {
+                  if (i === 0) ctx.moveTo(o.p.x, o.p.y); else ctx.lineTo(o.p.x, o.p.y);
+                });
+                ctx.stroke();
+                pts.forEach(function (o) {
+                  ctx.fillStyle = 'rgba(255,255,255,.9)';
+                  ctx.beginPath(); ctx.arc(o.p.x, o.p.y, 2, 0, Math.PI * 2); ctx.fill();
+                });
+                if (showLabels && pts.length) {
+                  var mid = pts[Math.floor(pts.length / 2)].p;
+                  ctx.fillStyle = 'rgba(138,180,248,.85)';
+                  ctx.font = '11px system-ui, sans-serif';
+                  ctx.fillText(con.name, mid.x + 8, mid.y - 6);
+                }
+              });
+            }
+
+            // planets
+            if (showPlanets) {
+              PLANETS.forEach(function (pl) {
+                var az = pl.az + (hour - 22) * 0.22 + pl.phase;
+                var p = skyToScreen(((az % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2), pl.alt);
+                if (p.z < 0.03) return;
+                var rad = pl.r;
+                var glow = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, rad * 4);
+                glow.addColorStop(0, pl.color);
+                glow.addColorStop(0.35, 'rgba(255,220,150,.35)');
+                glow.addColorStop(1, 'rgba(255,220,150,0)');
+                ctx.fillStyle = glow;
+                ctx.beginPath(); ctx.arc(p.x, p.y, rad * 4, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = pl.color;
+                ctx.beginPath(); ctx.arc(p.x, p.y, rad, 0, Math.PI * 2); ctx.fill();
+                if (showLabels) {
+                  ctx.fillStyle = 'rgba(232,233,245,.9)';
+                  ctx.font = '600 11.5px system-ui, sans-serif';
+                  ctx.fillText(pl.name, p.x + rad + 6, p.y + 4);
+                }
+              });
+            }
+
+            var hh = Math.floor(hour) % 24, mm = Math.round((hour % 1) * 60);
+            document.getElementById('readout').textContent =
+              'Local time ' + String(hh).padStart(2, '0') + ':' + String(mm).padStart(2, '0') +
+              ' · yaw ' + (yaw % (Math.PI * 2)).toFixed(2) + ' rad · ' + CONSTELLATIONS.length + ' constellations · ' + PLANETS.length + ' planets';
+            requestAnimationFrame(frame);
+          }
+          requestAnimationFrame(frame);
+        })();
+      </script>
+    </body>
+    </html>
+  </template>
+
+  <!-- ============ App script ============ -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
