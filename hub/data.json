@@ -1,0 +1,69 @@
+{
+  "brand": {
+    "name": "Hoolulu Intelligence AI Hub",
+    "short": "HiAi808",
+    "owner": "xksh808dsh",
+    "piece": "3-piece",
+    "canopy": "xksh808digitalserviceshawaii",
+    "motto": "Don’t want to do it? Build the tool for it.",
+    "tagline": "3 intelligence systems on everything: Skeleton (Tools) + Jacket (Build) + Jewelry (Loadouts) — every module, binder, container, pipeline, and language carries all three."
+  },
+  "tabs": ["Home", "Build", "Tools", "Loadouts", "LifeVerse", "Spin"],
+  "tools": [
+    { "ic": "⬡", "name": "MCP Bridge", "meta": "17 tools", "up": true },
+    { "ic": "◈", "name": "REA Anything", "meta": "reverse engine", "up": true },
+    { "ic": "▦", "name": "ClickUp workspace", "meta": "connected", "up": true },
+    { "ic": "⬢", "name": "LangBot door", "meta": "connected", "up": true },
+    { "ic": "✦", "name": "Skill Binders 808", "meta": "144", "up": true },
+    { "ic": "▤", "name": "Containers", "meta": "9", "up": true },
+    { "ic": "🌐", "name": "Languages 808", "meta": "4", "up": true }
+  ],
+  "agents": [
+    { "ic": "✦", "name": "Custom Agent", "meta": "build your own", "free": true },
+    { "ic": "▭", "name": "Slides 808", "meta": "decks that ship", "free": true },
+    { "ic": "▦", "name": "Sheets 808", "meta": "data, live", "free": true },
+    { "ic": "▤", "name": "Docs 808", "meta": "write it once", "free": true },
+    { "ic": "</>", "name": "Developer 808", "meta": "code + ship", "free": true },
+    { "ic": "✎", "name": "Designer 808", "meta": "looks that convert", "free": true },
+    { "ic": "▶", "name": "Clip Genius 808", "meta": "shorts on autopilot", "free": true },
+    { "ic": "💬", "name": "Chat", "meta": "ask anything", "free": false },
+    { "ic": "▧", "name": "Image", "meta": "make the visual", "free": false },
+    { "ic": "🎬", "name": "Video", "meta": "cut + render", "free": false },
+    { "ic": "✍", "name": "Meeting Notes 808", "meta": "never miss a word", "free": true },
+    { "ic": "★", "name": "SpinForge 808", "meta": "spin + forge", "free": true },
+    { "ic": "⬡", "name": "All Agents", "meta": "the full roster", "free": false }
+  ],
+  "quests": [
+    { "id": "slot1", "ic": "📣", "title": "Slot 1 post live — claim your XP", "meta": "Daily — resets 07:00 HST", "xp": 25 },
+    { "id": "slot2", "ic": "📣", "title": "Slot 2 post live — claim your XP", "meta": "Daily — resets 07:00 HST", "xp": 25 },
+    { "id": "slot3", "ic": "🌆", "title": "3 Posts Daily", "meta": "Slot 3 at 18:00 HST · resets 07:00 HST", "xp": 30 },
+    { "id": "chime", "ic": "🔔", "title": "Chime Unlock", "meta": "Expires today, Dec 11", "xp": 50 }
+  ],
+  "loadouts": [
+    { "crew": "Starter crew · 5 pieces", "name": "Build Pipeline 808", "desc": "reverse-build a page and ship it phone-first", "tag": "build" },
+    { "crew": "Starter crew · 5 pieces", "name": "Lead Pipeline 808", "desc": "find Honolulu shops with no door and score the opening", "tag": "tools" },
+    { "crew": "Starter crew · 5 pieces", "name": "Content Pipeline 808", "desc": "one post everywhere, every day, faceless", "tag": "tools" },
+    { "crew": "Starter crew · 10 pieces", "name": "Corner Run 808", "desc": "Done when: 5 verified candidates, 5 doors with real facts, 5 staged messages, 5 outcome lines, $0 spent, zero sends without his word. Barber corner state: Kutthroat = sent, reply-watch. Next 5 candidates (verify pending, UNKNOWN until checked): Golden Hawaii, Mojo, Top Gun, Boss'd Up, Flashcuts Etc.", "tag": "lifeverse" }
+  ],
+  "modules": [
+    { "k": "C", "name": "call_endpoint", "desc": "Calls through the chain so a down link never breaks you" },
+    { "k": "G", "name": "get_brand_pack", "desc": "Grabs your brand rules so everything sounds like you" },
+    { "k": "R", "name": "rea_trace", "desc": "Looks at a shop's page and names what is missing" },
+    { "k": "D", "name": "draft_post_pack", "desc": "Writes a post that is ready to send" },
+    { "k": "B", "name": "Business Idea Generator 808", "desc": "Turn your skills and a problem you keep noticing into a business idea with a first step" },
+    { "k": "S", "name": "Startup Idea Generator 808", "desc": "A from-scratch startup concept built from a trend, an audience, and an old industry" },
+    { "k": "O", "name": "Opportunity Identifier 808", "desc": "Spot gaps in a market by lining up what customers complain about against what exists" },
+    { "k": "P", "name": "Product Idea Generator 808", "desc": "Product concepts from a customer, a frustration, and a format you can actually make" },
+    { "k": "P", "name": "Problem Identifier 808", "desc": "Dig from a vague annoyance down to the real, payable problem underneath it" },
+    { "k": "B", "name": "Barber — Booking Door 808", "desc": "The page where customers book from their phone" },
+    { "k": "B", "name": "Barber — Menu Door 808", "desc": "The page that shows the menu and takes the order" },
+    { "k": "B", "name": "Barber — Reviews Door 808", "desc": "The page that turns happy customers into proof" },
+    { "k": "B", "name": "Barber — Gallery Door 808", "desc": "The page that shows the work, big and clean" },
+    { "k": "B", "name": "Barber — Offer Door 808", "desc": "The page with one clear free offer and one button" }
+  ],
+  "architecture": [
+    "OpenMuse interface", "REA reverse engine", "Module Registry (source of truth)",
+    "Brain Router", "Agent Factory", "MCP Gateway", "Automation808",
+    "Knowledge Shelf", "Verification Engine", "Approval Gate"
+  ]
+}

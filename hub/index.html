@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hoolulu Intelligence AI Hub — HiAi808</title>
+<meta name="description" content="3 intelligence systems on everything: Skeleton (Tools) + Jacket (Build) + Jewelry (Loadouts). Reverse-build anything. Assemble everything.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23f5c518'/><text x='50' y='66' font-size='44' font-weight='900' text-anchor='middle' fill='%23141005'>808</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+
+  <!-- left rail -->
+  <nav class="rail" aria-label="Primary">
+    <div class="logo">808</div>
+    <button class="on" data-nav="new"><span>＋</span>New</button>
+    <button data-nav="home"><span>⌂</span>Home</button>
+    <button data-nav="inbox"><span>✉</span>Inbox</button>
+    <button data-nav="hub"><span>⬡</span>Hub</button>
+    <button data-nav="drive"><span>▦</span>Drive</button>
+    <div class="sp"></div>
+    <div class="me" title="xksh808dsh">xk</div>
+  </nav>
+
+  <main class="main">
+    <!-- topbar -->
+    <header class="topbar">
+      <div class="brandrow">
+        <h1>Hoolulu Intelligence AI Hub</h1>
+        <span class="tag">[HiAi808]</span>
+        <span class="piece">xksh808dsh · 3-piece</span>
+      </div>
+      <nav class="tabs" id="tabs" aria-label="Workspace tabs"></nav>
+    </header>
+
+    <!-- hero -->
+    <div class="hero">
+      <div class="eyebrow">xksh808dsh · your workspace</div>
+      <h2>Hoolulu Intelligence <em>AI Hub</em></h2>
+      <p><b>3 intelligence systems on everything:</b> Skeleton (Tools) + Jacket (Build) + Jewelry (Loadouts) — every module, binder, container, pipeline, and language carries all three.</p>
+      <div class="motto">✦ Don’t want to do it? Build the tool for it.</div>
+    </div>
+
+    <!-- ask -->
+    <div class="ask">
+      <input id="askInput" type="text" placeholder="Ask anything, create anything" aria-label="Ask anything, create anything">
+      <button id="askGo" aria-label="Send">→</button>
+    </div>
+    <div class="tryrow">Try: <button data-try="build me a barber booking agent">build me a barber booking agent</button> · <button data-try="Add your own tools">Add your own tools</button></div>
+    <div class="askout" id="askOut" role="status"></div>
+
+    <!-- connected tools -->
+    <section id="sec-tools">
+      <div class="sec-h"><h3>Your connected tools</h3><span class="sub">always answering</span></div>
+      <div class="grid g-tools" id="toolsGrid"></div>
+    </section>
+
+    <!-- agents -->
+    <section id="sec-agents">
+      <div class="sec-h"><h3>Agents</h3><span class="sub">free to use — no paywall, no sign-in</span></div>
+      <div class="grid g-agents" id="agentsGrid"></div>
+    </section>
+
+    <!-- quest board -->
+    <section id="sec-quests">
+      <div class="sec-h">
+        <h3>Quest Board</h3>
+        <span class="xp" id="xpPill">130 XP · LEVEL 1 PIONEER</span>
+      </div>
+      <p class="quest-note">XP only from proof. No fake points — every reward is a real thing that happened.</p>
+      <div class="grid" id="questsGrid" style="margin-top:10px"></div>
+      <button class="wear" id="lifeverseBtn" style="margin-top:10px">Open LifeVerse — claim XP with proof</button>
+    </section>
+
+    <!-- loadouts -->
+    <section id="sec-loadouts">
+      <div class="sec-h"><h3>For You</h3><span class="sub">All loadouts</span></div>
+      <div class="grid g-load" id="loadoutsGrid"></div>
+    </section>
+
+    <!-- features -->
+    <section id="sec-feats">
+      <div class="grid">
+        <div class="feat">
+          <div class="ic">✍</div>
+          <div><h4>Today’s post — Content Pipeline 808</h4>
+          <p>One post everywhere — binders in the c6-video container, publish gate on your tap.</p></div>
+          <button class="go" data-act="dress">Dress me →</button>
+        </div>
+        <div class="feat">
+          <div class="ic">✂</div>
+          <div><h4>Corner Run · quick action — Corner Run 808</h4>
+          <p>One corner at a time — find, score, build 5 doors, stage every message. Kutthroat = sent, reply-watch. Next 5 UNKNOWN until verified.</p></div>
+          <button class="go" data-act="corner">Run the corner →</button>
+        </div>
+        <div class="feat">
+          <div class="ic spin-ic" id="spinIc">★</div>
+          <div><h4>Play free · TSX — SpinForge 808</h4>
+          <p>Spin the stars, blast the reels — Nova Star Reels free, credits fun only. Then forge your own machine with Super Agents and take the TSX package home.</p></div>
+          <button class="go" data-act="spin">SPIN →</button>
+        </div>
+        <div class="feat">
+          <div class="ic">▦</div>
+          <div><h4>Prefilled for you — Skill Binders 808</h4>
+          <p>144 binders + 9 containers — every OpenClaw and Claude skill, ready to attach to a pipeline.</p></div>
+          <button class="go" data-act="binders">Open binders →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- endpoint chain -->
+    <section id="sec-chain">
+      <div class="sec-h"><h3>Endpoint Chain 808</h3><span class="sub">Check the chain</span></div>
+      <p class="quest-note" style="margin-bottom:12px">Muse first. Your endpoint second. Fallback last. If one is down, the next answers — nothing breaks, nothing for you to fix.</p>
+      <div class="chain">
+        <div class="step up" id="step1">
+          <div class="n">1</div>
+          <div><h4>Muse endpoint (this bridge)<span class="pill up">up</span></h4>
+          <p>answering now (this response proves it)<br><code>https://xksh808-mcp-bridge.vercel.app/mcp</code></p></div>
+        </div>
+        <div class="step" id="step2">
+          <div class="n">2</div>
+          <div><h4>Founder endpoint (his phone/OpenMuse, if set)<span class="pill off" id="step2Pill">not set yet</span></h4>
+          <p id="step2Txt">no Founder endpoint set yet — set FOUNDER_ENDPOINT_URL and it joins the chain automatically</p></div>
+        </div>
+        <div class="step up">
+          <div class="n">3</div>
+          <div><h4>Local fallback tools (always answer)<span class="pill up">up</span></h4>
+          <p>built-in tools always available</p></div>
+        </div>
+      </div>
+      <p class="quest-note" id="chainAns" style="margin-top:12px">Answers from: <b>Muse endpoint</b> · Your endpoint: <b>not set yet</b> — the chain holds without it.</p>
+      <form class="epform" id="epForm">
+        <input id="epInput" type="url" placeholder="https://your-phone-endpoint…/mcp" aria-label="Your endpoint URL">
+        <button type="submit">Save</button>
+      </form>
+      <p class="epnote">Your phone/OpenMuse MCP link goes here. The second it is saved it joins the chain — Muse is still asked first, yours second, fallback last. Leave it empty and Save to clear it. The Omarchy 808 Runtime is the natural Founder-endpoint candidate (link 2) once it points at your own machine; until then the Muse endpoint answers first.</p>
+    </section>
+
+    <!-- flow -->
+    <section id="sec-flow">
+      <div class="flow">
+        <div class="fstep"><b>INTENT</b><small>what must exist</small></div>
+        <div class="fstep"><b>CONSTELLATION</b><small>which modules</small></div>
+        <div class="fstep"><b>EXECUTION</b><small>run it</small></div>
+        <div class="fstep"><b>EVIDENCE</b><small>did reality match</small></div>
+      </div>
+      <p class="flow-note"><b>Intent first. Evidence last.</b> Everything between is replaceable.</p>
+      <p class="flow-note" style="font-size:16px;color:var(--txt)"><b>Reverse-build anything. Assemble everything.</b></p>
+    </section>
+
+    <!-- architecture -->
+    <section id="sec-arch">
+      <div class="sec-h"><h3>Architecture</h3></div>
+      <div class="arch" id="archRow"></div>
+    </section>
+
+    <!-- 3-piece -->
+    <section id="sec-pieces">
+      <div class="pieces">
+        <div class="piece-card"><div class="ic">🦴</div><h4>Skeleton</h4><p>Tools — pick pieces from the skeleton.</p><span class="cnt">523 modules</span></div>
+        <div class="piece-card"><div class="ic">🧥</div><h4>Jacket</h4><p>Build — wire them on the jacket, drag &amp; drop.</p><span class="cnt">drag &amp; drop</span></div>
+        <div class="piece-card"><div class="ic">💎</div><h4>Jewelry</h4><p>Loadouts — save the finished outfit.</p><span class="cnt">10 saved</span></div>
+      </div>
+      <p class="quest-note" style="margin-top:10px">Your whole toolkit as a 3-piece suit: pick pieces from the skeleton, wire them on the jacket, save the finished outfit as jewelry. Free to use — no paywall, no sign-in.</p>
+    </section>
+
+    <!-- modules -->
+    <section id="sec-modules">
+      <div class="sec-h"><h3>Modules</h3><span class="sub" id="modCount"></span></div>
+      <input class="modsearch" id="modSearch" type="search" placeholder="Search modules — try “barber”, “idea”, “endpoint”…" aria-label="Search modules">
+      <div class="grid g-mod" id="modGrid"></div>
+      <div class="empty" id="modEmpty">No module matches — build it. <b>Don’t want to do it? Build the tool for it.</b></div>
+    </section>
+
+    <!-- footer -->
+    <footer>
+      <p class="canopy"><b>xksh808dsh · Reverse-build anything. Assemble everything.</b><br>
+      Canopy: <b>xksh808digitalserviceshawaii</b> — every 808 piece sits under it; GPT, Claude, Gemini, Copilot, and ClickUp plug in beneath.</p>
+      <p class="fine">HiAi808 · Hoolulu Intelligence AI Hub · Intent first. Evidence last.</p>
+    </footer>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
